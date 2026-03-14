@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Charter Mastery — Executive Training Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary:#0c0b0a;--bg-secondary:#141311;--bg-tertiary:#1a1916;
+  --bg-card:#1e1d1a;--bg-elevated:#252320;
+  --gold:#c9a84c;--gold-light:#e8d5a3;--gold-dim:#8a7535;
+  --gold-glow:rgba(201,168,76,0.15);
+  --text-primary:#e8e4dc;--text-secondary:#a09888;--text-muted:#6b6050;
+  --danger:#c0392b;--danger-bg:rgba(192,57,43,0.12);
+  --success:#27ae60;--success-bg:rgba(39,174,96,0.12);
+  --info:#2980b9;--info-bg:rgba(41,128,185,0.12);
+  --warning:#e67e22;--warning-bg:rgba(230,126,34,0.12);
+  --sidebar-w:300px;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Karla','Segoe UI',sans-serif;
+  --radius:8px;--radius-lg:14px;
+  --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);line-height:1.7;font-size:15px;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--bg-primary)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg-secondary)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:3px}
+
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:var(--bg-secondary);border-right:1px solid rgba(201,168,76,0.1);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition)}
+.sidebar-brand{padding:28px 24px 20px;border-bottom:1px solid rgba(201,168,76,0.08)}
+.sidebar-brand h1{font-family:var(--font-display);font-size:22px;color:var(--gold);font-weight:700;letter-spacing:0.5px;line-height:1.2}
+.sidebar-brand p{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:2px;margin-top:6px}
+.sidebar-progress{padding:16px 24px;border-bottom:1px solid rgba(201,168,76,0.08)}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.progress-bar{height:4px;background:var(--bg-elevated);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));border-radius:2px;transition:width 0.6s ease;width:0%}
+.xp-display{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gold)}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 0}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 24px;cursor:pointer;transition:all var(--transition);font-size:13.5px;color:var(--text-secondary);border-left:3px solid transparent;position:relative}
+.nav-item:hover{background:rgba(201,168,76,0.05);color:var(--text-primary)}
+.nav-item.active{background:rgba(201,168,76,0.08);color:var(--gold);border-left-color:var(--gold)}
+.nav-item.completed .nav-icon{color:var(--success)}
+.nav-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.nav-item .nav-check{position:absolute;right:16px;font-size:12px;color:var(--success)}
+.sidebar-footer{padding:16px 24px;border-top:1px solid rgba(201,168,76,0.08)}
+.glossary-btn,.game-btn{width:100%;padding:10px;border:1px solid rgba(201,168,76,0.2);background:transparent;color:var(--gold);border-radius:var(--radius);cursor:pointer;font-family:var(--font-body);font-size:13px;transition:all var(--transition);margin-bottom:8px}
+.glossary-btn:hover,.game-btn:hover{background:rgba(201,168,76,0.1);border-color:var(--gold)}
+.game-btn{border-color:rgba(230,126,34,0.3);color:var(--warning)}
+.game-btn:hover{background:rgba(230,126,34,0.1);border-color:var(--warning)}
+
+.main{margin-left:var(--sidebar-w);min-height:100vh}
+.topbar{position:sticky;top:0;z-index:50;padding:14px 40px;background:rgba(12,11,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.06);display:flex;justify-content:space-between;align-items:center}
+.breadcrumb{font-size:12px;color:var(--text-muted);letter-spacing:0.5px}
+.breadcrumb span{color:var(--gold)}
+.topbar-progress{font-size:12px;color:var(--text-secondary)}
+.content-area{max-width:860px;margin:0 auto;padding:40px 40px 80px}
+
+.module-header{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid rgba(201,168,76,0.12)}
+.module-number{font-family:var(--font-display);font-size:13px;color:var(--gold-dim);text-transform:uppercase;letter-spacing:3px;margin-bottom:8px}
+.module-title{font-family:var(--font-display);font-size:42px;color:var(--gold-light);font-weight:700;line-height:1.15;margin-bottom:12px}
+.module-subtitle{font-size:16px;color:var(--text-secondary);line-height:1.6;max-width:600px}
+h2{font-family:var(--font-display);font-size:28px;color:var(--gold-light);margin:48px 0 20px;font-weight:600}
+h3{font-family:var(--font-display);font-size:22px;color:var(--text-primary);margin:32px 0 14px;font-weight:600}
+p{margin-bottom:16px;color:var(--text-secondary)}
+ul,ol{margin:0 0 16px 20px;color:var(--text-secondary)}
+li{margin-bottom:8px}
+strong{color:var(--text-primary);font-weight:600}
+
+.callout{padding:20px 24px;border-radius:var(--radius);margin:24px 0;border-left:3px solid;position:relative}
+.callout-takeaway{background:var(--gold-glow);border-color:var(--gold)}
+.callout-warning{background:var(--danger-bg);border-color:var(--danger)}
+.callout-info{background:var(--info-bg);border-color:var(--info)}
+.callout h4{font-family:var(--font-display);font-size:16px;margin-bottom:8px;color:var(--text-primary)}
+.callout p{margin-bottom:0;font-size:14px}
+
+.case-study{background:var(--bg-card);border:1px solid rgba(201,168,76,0.1);border-radius:var(--radius-lg);margin:28px 0;overflow:hidden}
+.case-study-header{padding:16px 24px;background:rgba(201,168,76,0.06);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background var(--transition)}
+.case-study-header:hover{background:rgba(201,168,76,0.1)}
+.case-study-header h4{font-family:var(--font-display);font-size:17px;color:var(--gold-light)}
+.case-study-toggle{color:var(--gold);transition:transform var(--transition);font-size:18px}
+.case-study.open .case-study-toggle{transform:rotate(180deg)}
+.case-study-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.case-study.open .case-study-body{max-height:2000px}
+.case-study-content{padding:20px 24px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:28px 0}
+.stat-card{background:var(--bg-card);border:1px solid rgba(201,168,76,0.08);border-radius:var(--radius);padding:20px;text-align:center}
+.stat-number{font-family:var(--font-display);font-size:36px;color:var(--gold);font-weight:700}
+.stat-label{font-size:12px;color:var(--text-muted);margin-top:4px}
+
+.timeline{margin:28px 0;position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--gold-dim),transparent)}
+.timeline-item{margin-bottom:28px;position:relative}
+.timeline-item::before{content:'';position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--bg-primary)}
+.timeline-item h4{font-family:var(--font-display);color:var(--gold-light);font-size:17px;margin-bottom:6px}
+.timeline-item p{font-size:14px;margin-bottom:0}
+
+.pull-quote{font-family:var(--font-display);font-size:24px;font-style:italic;color:var(--gold-light);text-align:center;padding:32px 40px;margin:36px 0;border-top:1px solid rgba(201,168,76,0.15);border-bottom:1px solid rgba(201,168,76,0.15);line-height:1.5}
+.pull-quote cite{display:block;font-size:13px;color:var(--text-muted);font-style:normal;margin-top:12px;letter-spacing:1px}
+
+.quiz-section{background:var(--bg-card);border:1px solid rgba(201,168,76,0.1);border-radius:var(--radius-lg);padding:32px;margin:40px 0}
+.quiz-section h3{font-family:var(--font-display);color:var(--gold);margin:0 0 8px;font-size:22px}
+.quiz-type-label{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--warning);margin-bottom:20px;display:block}
+.quiz-question{font-size:16px;color:var(--text-primary);margin-bottom:20px;line-height:1.6}
+.quiz-options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.quiz-option{padding:14px 18px;background:var(--bg-elevated);border:1px solid rgba(201,168,76,0.08);border-radius:var(--radius);cursor:pointer;transition:all var(--transition);font-size:14px;color:var(--text-secondary)}
+.quiz-option:hover{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.05);color:var(--text-primary)}
+.quiz-option.selected{border-color:var(--gold);background:rgba(201,168,76,0.1);color:var(--gold-light)}
+.quiz-option.correct{border-color:var(--success)!important;background:var(--success-bg)!important;color:var(--success)!important}
+.quiz-option.incorrect{border-color:var(--danger)!important;background:var(--danger-bg)!important;color:var(--danger)!important}
+.quiz-submit{padding:12px 32px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:var(--radius);color:var(--bg-primary);font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;transition:all var(--transition)}
+.quiz-submit:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(201,168,76,0.3)}
+.quiz-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none}
+.quiz-explanation{margin-top:16px;padding:16px;background:rgba(201,168,76,0.06);border-radius:var(--radius);font-size:14px;color:var(--text-secondary);display:none}
+.quiz-explanation.show{display:block}
+.quiz-score{text-align:center;padding:24px;font-family:var(--font-display);font-size:28px;color:var(--gold)}
+.quiz-timer{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--warning);margin-bottom:16px}
+.quiz-timer.urgent{color:var(--danger);animation:pulse 0.5s ease infinite}
+.quiz-streak{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:rgba(230,126,34,0.15);border-radius:20px;font-size:12px;color:var(--warning);margin-bottom:16px}
+
+.drag-zone{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding:16px;background:var(--bg-elevated);border-radius:var(--radius);border:2px dashed rgba(201,168,76,0.15);margin-bottom:16px;transition:all var(--transition)}
+.drag-zone.over{border-color:var(--gold);background:rgba(201,168,76,0.05)}
+.drag-item{padding:8px 16px;background:var(--bg-card);border:1px solid rgba(201,168,76,0.2);border-radius:6px;cursor:grab;font-size:13px;color:var(--text-primary);transition:all var(--transition);user-select:none;touch-action:none}
+.drag-item:active{cursor:grabbing;transform:scale(1.05)}
+.drag-item.placed{opacity:0.4;cursor:default;pointer-events:none}
+.drop-target{min-height:48px;padding:12px;background:rgba(201,168,76,0.03);border:2px dashed rgba(201,168,76,0.12);border-radius:var(--radius);margin-bottom:12px;display:flex;align-items:center;gap:12px;transition:all var(--transition)}
+.drop-target.over{border-color:var(--gold);background:rgba(201,168,76,0.08)}
+.drop-target .label{font-size:13px;color:var(--text-muted);flex-shrink:0;min-width:140px}
+.drop-target .dropped-item{padding:6px 14px;background:rgba(201,168,76,0.12);border:1px solid var(--gold-dim);border-radius:6px;font-size:13px;color:var(--gold-light)}
+.drop-target.correct-drop{border-color:var(--success)!important;background:var(--success-bg)!important}
+.drop-target.incorrect-drop{border-color:var(--danger)!important;background:var(--danger-bg)!important}
+
+.tf-card{background:var(--bg-elevated);border:1px solid rgba(201,168,76,0.1);border-radius:var(--radius-lg);padding:28px;text-align:center;margin-bottom:16px}
+.tf-statement{font-size:18px;color:var(--text-primary);margin-bottom:24px;line-height:1.5}
+.tf-buttons{display:flex;gap:16px;justify-content:center}
+.tf-btn{padding:12px 36px;border:2px solid;border-radius:var(--radius);font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:all var(--transition);background:transparent}
+.tf-btn-true{border-color:var(--success);color:var(--success)}
+.tf-btn-true:hover{background:var(--success-bg)}
+.tf-btn-false{border-color:var(--danger);color:var(--danger)}
+.tf-btn-false:hover{background:var(--danger-bg)}
+.tf-result{padding:12px;border-radius:var(--radius);margin-top:16px;font-size:14px;text-align:center}
+.tf-result.correct-r{background:var(--success-bg);color:var(--success)}
+.tf-result.wrong-r{background:var(--danger-bg);color:var(--danger)}
+
+.scenario-box{background:var(--bg-card);border:1px solid rgba(201,168,76,0.12);border-radius:var(--radius-lg);padding:28px;margin:20px 0}
+.scenario-narrative{font-family:var(--font-display);font-size:18px;font-style:italic;color:var(--gold-light);margin-bottom:20px;line-height:1.6;padding-bottom:16px;border-bottom:1px solid rgba(201,168,76,0.1)}
+.scenario-choices{display:flex;flex-direction:column;gap:10px}
+.scenario-choice{padding:16px 20px;background:var(--bg-elevated);border:1px solid rgba(201,168,76,0.08);border-radius:var(--radius);cursor:pointer;transition:all var(--transition);font-size:14px;color:var(--text-secondary);text-align:left}
+.scenario-choice:hover{border-color:var(--gold);background:rgba(201,168,76,0.06);color:var(--text-primary)}
+.scenario-choice.chosen{border-color:var(--gold);background:rgba(201,168,76,0.1);pointer-events:none}
+.scenario-outcome{margin-top:16px;padding:20px;border-radius:var(--radius);font-size:14px;line-height:1.6;display:none}
+.scenario-outcome.show{display:block}
+.scenario-outcome.good{background:var(--success-bg);border:1px solid rgba(39,174,96,0.2)}
+.scenario-outcome.bad{background:var(--danger-bg);border:1px solid rgba(192,57,43,0.2)}
+.scenario-outcome.mixed{background:var(--warning-bg);border:1px solid rgba(230,126,34,0.2)}
+
+.builder-steps{display:flex;gap:4px;margin-bottom:32px;overflow-x:auto;padding-bottom:8px}
+.builder-step{flex-shrink:0;padding:8px 16px;font-size:12px;border-radius:20px;background:var(--bg-elevated);color:var(--text-muted);transition:all var(--transition);white-space:nowrap;cursor:pointer}
+.builder-step.active{background:var(--gold);color:var(--bg-primary)}
+.builder-step.done{background:rgba(39,174,96,0.2);color:var(--success)}
+.builder-field{margin-bottom:24px}
+.builder-field label{display:block;font-size:13px;color:var(--gold-light);margin-bottom:8px;font-weight:500}
+.builder-field .hint{font-size:12px;color:var(--text-muted);margin-bottom:8px}
+.builder-field input,.builder-field textarea,.builder-field select{width:100%;padding:12px 16px;background:var(--bg-elevated);border:1px solid rgba(201,168,76,0.12);border-radius:var(--radius);color:var(--text-primary);font-family:var(--font-body);font-size:14px;transition:border-color var(--transition)}
+.builder-field input:focus,.builder-field textarea:focus,.builder-field select:focus{outline:none;border-color:var(--gold)}
+.builder-field textarea{min-height:100px;resize:vertical}
+.builder-field select option{background:var(--bg-elevated);color:var(--text-primary)}
+.builder-nav{display:flex;gap:12px;justify-content:space-between;margin-top:32px}
+.btn-secondary{padding:10px 24px;background:var(--bg-elevated);border:1px solid rgba(201,168,76,0.2);border-radius:var(--radius);color:var(--text-secondary);font-family:var(--font-body);font-size:14px;cursor:pointer;transition:all var(--transition)}
+.btn-secondary:hover{border-color:var(--gold);color:var(--text-primary)}
+.btn-primary{padding:10px 24px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:var(--radius);color:var(--bg-primary);font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;transition:all var(--transition)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(201,168,76,0.3)}
+
+.charter-preview{background:#faf8f4;color:#1a1a1a;padding:48px;border-radius:var(--radius-lg);font-family:Georgia,serif;line-height:1.8}
+.charter-preview h1{text-align:center;font-size:28px;border-bottom:2px solid #c9a84c;padding-bottom:16px;margin-bottom:32px;color:#1a1a1a}
+.charter-preview h2{color:#333;font-size:20px;margin:24px 0 12px}
+.charter-preview p{color:#444;font-size:14px}
+
+.game-container{max-width:860px;margin:0 auto;padding:40px}
+.game-header{text-align:center;margin-bottom:40px;padding-bottom:32px;border-bottom:1px solid rgba(201,168,76,0.12)}
+.game-logo{font-family:var(--font-display);font-size:48px;color:var(--gold);font-weight:700;margin-bottom:4px}
+.game-tagline{font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:3px}
+.game-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.game-metric{background:var(--bg-card);border:1px solid rgba(201,168,76,0.08);border-radius:var(--radius);padding:16px;text-align:center}
+.game-metric-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:6px}
+.game-metric-bar{height:6px;background:var(--bg-elevated);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.game-metric-fill{height:100%;border-radius:3px;transition:width 0.8s ease}
+.metric-business .game-metric-fill{background:var(--info)}
+.metric-harmony .game-metric-fill{background:var(--success)}
+.metric-governance .game-metric-fill{background:var(--gold)}
+.metric-legacy .game-metric-fill{background:var(--warning)}
+.game-metric-value{font-size:18px;font-weight:700;color:var(--text-primary)}
+.game-generation{text-align:center;margin-bottom:24px;font-family:var(--font-display);font-size:14px;color:var(--gold-dim);text-transform:uppercase;letter-spacing:2px}
+.game-scenario{background:var(--bg-card);border:1px solid rgba(201,168,76,0.1);border-radius:var(--radius-lg);padding:32px;margin-bottom:24px}
+.game-scenario-title{font-family:var(--font-display);font-size:24px;color:var(--gold-light);margin-bottom:16px}
+.game-scenario-text{font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:24px}
+.game-choices{display:flex;flex-direction:column;gap:12px}
+.game-choice{padding:18px 22px;background:var(--bg-elevated);border:1px solid rgba(201,168,76,0.08);border-radius:var(--radius);cursor:pointer;transition:all var(--transition);text-align:left}
+.game-choice:hover{border-color:var(--gold);background:rgba(201,168,76,0.06);transform:translateX(4px)}
+.game-choice-label{font-size:12px;color:var(--gold-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.game-choice-text{font-size:14px;color:var(--text-primary)}
+.game-outcome{background:var(--bg-card);border:1px solid rgba(201,168,76,0.1);border-radius:var(--radius-lg);padding:28px;margin-bottom:24px}
+.game-outcome-text{font-family:var(--font-display);font-style:italic;font-size:17px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px}
+.game-impact{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.game-impact-tag{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600}
+.impact-positive{background:var(--success-bg);color:var(--success)}
+.impact-negative{background:var(--danger-bg);color:var(--danger)}
+.game-continue{padding:12px 32px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:var(--radius);color:var(--bg-primary);font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;transition:all var(--transition)}
+.game-continue:hover{transform:translateY(-1px)}
+.game-final{text-align:center;padding:40px}
+.game-final-grade{font-family:var(--font-display);font-size:72px;color:var(--gold);font-weight:700}
+.game-final-title{font-family:var(--font-display);font-size:28px;color:var(--gold-light);margin:12px 0}
+.game-final-desc{color:var(--text-secondary);max-width:500px;margin:0 auto 32px}
+.game-back{margin-top:24px}
+
+.glossary-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;opacity:0;visibility:hidden;transition:all var(--transition)}
+.glossary-overlay.show{opacity:1;visibility:visible}
+.glossary-panel{position:fixed;top:0;right:-420px;width:400px;height:100vh;background:var(--bg-secondary);border-left:1px solid rgba(201,168,76,0.1);z-index:201;transition:right var(--transition);overflow-y:auto;padding:32px 24px}
+.glossary-panel.show{right:0}
+.glossary-panel h3{font-family:var(--font-display);color:var(--gold);margin:0 0 8px}
+.glossary-search{width:100%;padding:10px 14px;background:var(--bg-elevated);border:1px solid rgba(201,168,76,0.12);border-radius:var(--radius);color:var(--text-primary);font-size:14px;margin-bottom:20px;font-family:var(--font-body)}
+.glossary-search:focus{outline:none;border-color:var(--gold)}
+.glossary-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--text-muted);font-size:24px;cursor:pointer}
+.glossary-term{padding:16px 0;border-bottom:1px solid rgba(201,168,76,0.06)}
+.glossary-term h4{font-family:var(--font-display);color:var(--gold-light);font-size:16px;margin-bottom:4px}
+.glossary-term p{font-size:13px;color:var(--text-secondary);margin:0}
+
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;padding:40px}
+.welcome h1{font-family:var(--font-display);font-size:52px;color:var(--gold);font-weight:700;margin-bottom:16px;line-height:1.1}
+.welcome p{font-size:17px;color:var(--text-secondary);max-width:540px;margin-bottom:32px}
+.welcome-start{padding:14px 40px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:var(--radius);color:var(--bg-primary);font-family:var(--font-body);font-weight:600;font-size:16px;cursor:pointer;transition:all var(--transition)}
+.welcome-start:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.3)}
+.welcome-modules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;max-width:700px;width:100%}
+.welcome-module-card{background:var(--bg-card);border:1px solid rgba(201,168,76,0.08);border-radius:var(--radius);padding:20px;text-align:left;cursor:pointer;transition:all var(--transition)}
+.welcome-module-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.welcome-module-card .wm-num{font-family:var(--font-display);font-size:24px;color:var(--gold-dim)}
+.welcome-module-card .wm-title{font-size:13px;color:var(--text-primary);margin-top:4px}
+
+.completion-banner{background:linear-gradient(135deg,rgba(39,174,96,0.15),rgba(201,168,76,0.15));border:1px solid rgba(39,174,96,0.2);border-radius:var(--radius-lg);padding:32px;text-align:center;margin:40px 0}
+.completion-banner h3{font-family:var(--font-display);color:var(--success);font-size:24px;margin:0 0 8px}
+.completion-banner p{color:var(--text-secondary);margin:0}
+
+.achievement-popup{position:fixed;bottom:30px;right:30px;background:var(--bg-card);border:1px solid var(--gold);border-radius:var(--radius-lg);padding:20px 28px;z-index:300;transform:translateY(120px);opacity:0;transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+.achievement-popup.show{transform:translateY(0);opacity:1}
+.achievement-popup h4{font-family:var(--font-display);color:var(--gold);font-size:14px;margin-bottom:4px}
+.achievement-popup p{font-size:13px;color:var(--text-secondary);margin:0}
+
+.mobile-toggle{display:none;position:fixed;top:12px;left:12px;z-index:150;width:40px;height:40px;background:var(--bg-card);border:1px solid rgba(201,168,76,0.2);border-radius:var(--radius);color:var(--gold);font-size:20px;cursor:pointer;align-items:center;justify-content:center}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.animate-in{animation:fadeInUp 0.5s ease forwards}
+
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .mobile-toggle{display:flex}
+  .content-area{padding:24px 20px 60px}
+  .topbar{padding:14px 20px}
+  .module-title{font-size:32px}
+  .welcome h1{font-size:36px}
+  .welcome-modules{grid-template-columns:1fr}
+  .game-metrics{grid-template-columns:repeat(2,1fr)}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .glossary-panel{width:100%;right:-100%}
+}
+@media print{
+  .sidebar,.topbar,.mobile-toggle{display:none!important}
+  .main{margin-left:0}
+  .charter-preview{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<button class="mobile-toggle" onclick="app.toggleSidebar()">☰</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <h1>Family Charter Mastery</h1>
+    <p>Executive Programme</p>
+  </div>
+  <div class="sidebar-progress">
+    <div class="progress-label">
+      <span>Overall Progress</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="xp-display">
+      <span class="xp-icon">⬥</span>
+      <span id="xp-count">0</span> XP earned
+    </div>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  <div class="sidebar-footer">
+    <button class="game-btn" onclick="app.showGame()">⚔ Vansh: The Dynasty Game</button>
+    <button class="glossary-btn" onclick="app.toggleGlossary()">📖 Glossary of Terms</button>
+  </div>
+</aside>
+
+<div class="glossary-overlay" id="glossary-overlay" onclick="app.toggleGlossary()"></div>
+<div class="glossary-panel" id="glossary-panel">
+  <button class="glossary-close" onclick="app.toggleGlossary()">✕</button>
+  <h3>Glossary</h3>
+  <p style="font-size:12px;color:var(--text-muted);margin-bottom:16px">Key terms in family business governance</p>
+  <input type="text" class="glossary-search" placeholder="Search terms..." oninput="app.filterGlossary(this.value)">
+  <div id="glossary-list"></div>
+</div>
+
+<div class="achievement-popup" id="achievement-popup">
+  <h4 id="achievement-title"></h4>
+  <p id="achievement-desc"></p>
+</div>
+
+<main class="main">
+  <div class="topbar">
+    <div class="breadcrumb" id="breadcrumb">Home</div>
+    <div class="topbar-progress" id="topbar-info"></div>
+  </div>
+  <div class="content-area" id="content-area"></div>
+</main>
+
+<script>
+
+const GLOSSARY = [
+  {term:'HUF',def:'Hindu Undivided Family — a legal entity under Hindu law allowing joint family property management with tax benefits. Central to many Indian family business structures.'},
+  {term:'Karta',def:'The head/manager of a Hindu Undivided Family, traditionally the eldest male coparcener, who manages HUF property and business affairs.'},
+  {term:'Coparcener',def:'A person who shares equally in inheritance of an undivided estate, with birthright to HUF property under Mitakshara law.'},
+  {term:'Mitakshara',def:'The predominant school of Hindu law governing joint family property, where sons acquire birthright in ancestral property. Prevalent across most of India.'},
+  {term:'Dayabhaga',def:'School of Hindu law prevalent in Bengal and Assam, where inheritance rights arise only upon death of the owner, not by birth.'},
+  {term:'Promoter Group',def:'Under SEBI regulations, the group of persons who are in control of the company — includes promoters, their relatives, and entities they control.'},
+  {term:'SEBI LODR',def:'SEBI (Listing Obligations and Disclosure Requirements) Regulations — governs disclosure, governance and compliance obligations for listed companies in India.'},
+  {term:'Family Council',def:'A governance body comprising senior family members that makes key decisions about the family\'s relationship with the business — distinct from the company board.'},
+  {term:'Family Assembly',def:'A broader forum including all adult family members (including spouses, next-gen) for communication, education and building family cohesion.'},
+  {term:'Family Office',def:'A private organization that manages investments, estate planning, tax, philanthropy and concierge services for an ultra-high-net-worth family.'},
+  {term:'Family Constitution',def:'Another term for Family Charter — a written document that articulates the family\'s shared vision, values, governance policies and rules for the family-business relationship.'},
+  {term:'Independent Director',def:'A non-executive director with no material relationship with the company — mandatory under Companies Act 2013 for certain classes of companies.'},
+  {term:'Companies Act 2013',def:'India\'s primary corporate legislation governing incorporation, management, governance, and winding up of companies. Replaced the Companies Act 1956.'},
+  {term:'Succession Planning',def:'The process of identifying and developing future leaders to replace current ones — critical in family businesses to ensure smooth generational transitions.'},
+  {term:'Shareholder Agreement',def:'A legally binding contract between shareholders defining rights, obligations, transfer restrictions, and dispute resolution — often supplements the family charter.'},
+  {term:'Tag-Along Rights',def:'Minority shareholder protection ensuring that if a majority sells their stake, minorities can join the transaction on the same terms.'},
+  {term:'Drag-Along Rights',def:'Allows majority shareholders to force minority shareholders to join in the sale of a company, ensuring clean exits.'},
+  {term:'Right of First Refusal (ROFR)',def:'Gives existing shareholders the right to match any third-party offer before shares can be sold externally — common in family business share transfer restrictions.'},
+  {term:'NextGen Programme',def:'Structured development initiatives to prepare the younger generation of family members for leadership roles in the business.'},
+  {term:'Stewardship',def:'The concept of current generation viewing themselves as custodians rather than owners — managing the business for future generations\' benefit.'},
+  {term:'Buy-Sell Agreement',def:'A legally binding agreement defining how a partner\'s share may be reassigned if that partner dies or leaves the business.'},
+  {term:'Governance Calendar',def:'A structured annual schedule of board meetings, family council sessions, reviews and compliance deadlines to ensure governance discipline.'}
+];
+
+const MODULES = [
+  {
+    id: 1,
+    title: 'Why Family Charters Matter',
+    icon: '📜',
+    subtopics: ['The Indian Landscape','Common Failure Modes','Case Studies','Survival Statistics'],
+    content: `
+<div class="module-header animate-in">
+  <div class="module-number">Module One</div>
+  <h1 class="module-title">Why Family Charters Matter</h1>
+  <p class="module-subtitle">Understanding why structured governance is not optional for Indian family enterprises navigating generational transitions.</p>
+</div>
+
+<h2>The Indian Family Business Landscape</h2>
+<p>India's corporate landscape is overwhelmingly dominated by family-controlled businesses. <strong>Over 85% of Indian companies are family-owned</strong>, contributing approximately 70% of the nation's GDP. From the sprawling conglomerates of the Tatas and Birlas to mid-market enterprises across textiles, pharmaceuticals, and real estate — the promoter-driven model is the backbone of Indian capitalism.</p>
+<p>Many of these businesses trace their governance DNA to the <strong>Hindu Undivided Family (HUF)</strong> structure, rooted in Mitakshara law. The Karta — traditionally the eldest male — wielded near-absolute authority. Joint family living, shared kitchens, and collective decision-making worked when businesses were simpler and families smaller.</p>
+<p>But the modern reality is starkly different. Families have nuclearized. Businesses have diversified into multiple verticals. Spouses bring independent careers and perspectives. The next generation studies abroad, joins startups, or questions why they should work in "the family business" at all.</p>
+
+<div class="callout callout-takeaway">
+  <h4>Key Takeaway</h4>
+  <p>The informal governance structures that served founder-generation businesses cannot scale across multiple generations, business verticals, and an expanding family tree. A Family Charter provides the missing institutional framework.</p>
+</div>
+
+<h2>Common Failure Modes</h2>
+<p>Without explicit governance frameworks, family businesses fall into predictable traps:</p>
+<ul>
+  <li><strong>Succession Wars:</strong> When the patriarch/matriarch doesn't establish clear succession criteria, siblings and cousins compete for the top role based on entitlement rather than competence.</li>
+  <li><strong>Sibling Rivalries:</strong> Unequal roles, compensation disparities, and perceived favoritism fester into destructive conflicts that spill from boardrooms into courtrooms.</li>
+  <li><strong>Generational Dilution:</strong> By the third generation, the shareholder base expands dramatically — 2 siblings become 6 cousins become 18+ family members, each with divergent interests.</li>
+  <li><strong>Spouse Interference:</strong> In-laws with no understanding of business history push their partners toward maximizing short-term extraction.</li>
+  <li><strong>Emotional Decision-Making:</strong> Business decisions driven by family emotions — promoting an incompetent son, refusing to fire a non-performing uncle.</li>
+</ul>
+
+<div class="callout callout-warning">
+  <h4>Common Pitfall</h4>
+  <p>The most dangerous assumption is "We're a close family — we don't need formal rules." The families that split most bitterly are often those that believed they were too united to ever need governance structures.</p>
+</div>
+
+<h2>Landmark Case Studies</h2>
+
+<div class="case-study" onclick="this.classList.toggle('open')">
+  <div class="case-study-header">
+    <h4>📋 The Ambani Partition (2005)</h4>
+    <span class="case-study-toggle">▼</span>
+  </div>
+  <div class="case-study-body"><div class="case-study-content">
+    <p>The Dhirubhai Ambani succession remains India's most high-profile family business split. After Dhirubhai's death in 2002 without a will, brothers <strong>Mukesh and Anil Ambani</strong> entered a bitter public feud over control of Reliance Industries — then India's largest private company.</p>
+    <p>Their mother, Kokilaben, brokered a split in 2005: Mukesh retained RIL (petrochemicals, refining, E&P) while Anil received Reliance Communications, Reliance Energy, Reliance Capital, and entertainment businesses.</p>
+    <p><strong>The lesson:</strong> Dhirubhai built a ₹1 lakh crore empire but left no succession plan, no family charter, no governance framework. The subsequent split destroyed significant value — Anil's group companies have since lost over 99% of their peak market value. A family charter with clear succession planning could have preserved both family unity and business value.</p>
+  </div></div>
+</div>
+
+<div class="case-study" onclick="this.classList.toggle('open')">
+  <div class="case-study-header">
+    <h4>📋 Murugappa Group — The Ambadi Investments Dispute</h4>
+    <span class="case-study-toggle">▼</span>
+  </div>
+  <div class="case-study-body"><div class="case-study-content">
+    <p>The 120-year-old Murugappa Group (Tube Investments, Cholamandalam, CG Power) faced a public governance crisis when <strong>Valli Arunachalam</strong>, daughter of late patriarch MV Murugappan, demanded a seat on the board of Ambadi Investments — the family's holding company.</p>
+    <p>The family charter reportedly excluded women from board representation. Valli challenged this as discriminatory and took the fight public, filing cases and writing to regulators.</p>
+    <p><strong>The lesson:</strong> Even having a family charter isn't enough — it must be equitable, modern, and regularly updated. Gender-exclusionary clauses that may have been accepted in one era become liabilities in the next. The charter must evolve with societal norms.</p>
+  </div></div>
+</div>
+
+<div class="case-study" onclick="this.classList.toggle('open')">
+  <div class="case-study-header">
+    <h4>📋 The Bajaj Family — Managed Transition</h4>
+    <span class="case-study-toggle">▼</span>
+  </div>
+  <div class="case-study-body"><div class="case-study-content">
+    <p>In contrast to the Ambani split, the <strong>Bajaj family</strong> managed a relatively orderly division. Rahul Bajaj's sons — Rajiv and Sanjiv — were given distinct businesses (Bajaj Auto and Bajaj Finserv) with clear demarcation, while the holding structure through Bajaj Holdings maintained family cohesion.</p>
+    <p>The family's approach included professional management, clear role definition, and separation of operating responsibilities well before the actual transition, minimizing public drama.</p>
+    <p><strong>The lesson:</strong> When succession is planned proactively and roles are defined based on competence and interest rather than seniority alone, transitions can be value-accretive rather than destructive.</p>
+  </div></div>
+</div>
+
+<h2>Survival Statistics</h2>
+<p>The data on family business longevity is sobering:</p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-number">70%</div><div class="stat-label">Fail to survive to 2nd generation</div></div>
+  <div class="stat-card"><div class="stat-number">90%</div><div class="stat-label">Fail to survive to 3rd generation</div></div>
+  <div class="stat-card"><div class="stat-number">97%</div><div class="stat-label">Fail to survive to 4th generation</div></div>
+  <div class="stat-card"><div class="stat-number">₹31L Cr</div><div class="stat-label">Value at risk in Indian family businesses</div></div>
+</div>
+
+<div class="pull-quote">
+  "The first generation builds, the second generation maintains, the third generation destroys."
+  <cite>— Indian business proverb (Budhi, Gaddi, Mitti)</cite>
+</div>
+
+<p>Research from the Indian School of Business and Thomas Schmidheiny Centre shows that <strong>family businesses with formal governance charters are 3x more likely to survive generational transitions</strong> and deliver 20-40% higher shareholder returns over a decade.</p>
+
+<div class="callout callout-takeaway">
+  <h4>Key Takeaway</h4>
+  <p>A Family Charter isn't a legal luxury — it's a survival mechanism. The statistics are clear: without formal governance, the odds are overwhelmingly against multi-generational business continuity.</p>
+</div>
+`,
+    quiz: [
+      {q:'What percentage of Indian companies are family-owned?',options:['About 50%','About 65%','Over 85%','About 95%'],correct:2,explanation:'Over 85% of Indian companies are family-owned, contributing approximately 70% of national GDP.'},
+      {q:'What role does the "Karta" play in a Hindu Undivided Family?',options:['External legal advisor','Head/manager of the HUF','The youngest heir','An independent auditor'],correct:1,explanation:'The Karta is the head/manager of a Hindu Undivided Family, traditionally the eldest male coparcener.'},
+      {q:'What was the key lesson from the Ambani family split?',options:['Business should never be divided','Mothers should not mediate','Absence of succession plan and family charter destroyed value','Younger siblings should always get telecom businesses'],correct:2,explanation:'Dhirubhai Ambani left no succession plan or governance framework, leading to a value-destroying split.'},
+      {q:'What percentage of family businesses survive to the third generation?',options:['About 30%','About 10%','About 50%','About 25%'],correct:1,explanation:'Approximately 90% of family businesses fail to survive to the third generation globally.'}
+    ],
+    tfQuestions: [
+      {statement:'Under Mitakshara law, sons acquire birthright in ancestral property by birth.',answer:true,explanation:'This is the fundamental principle of Mitakshara law — coparcenary rights arise by birth, not by inheritance after death.'},
+      {statement:'The Bajaj family split was more destructive than the Ambani split.',answer:false,explanation:'The Bajaj transition was relatively orderly with proactive succession planning and clear role definition.'},
+      {statement:'Family businesses with formal governance charters are 3x more likely to survive generational transitions.',answer:true,explanation:'Research from ISB and Thomas Schmidheiny Centre confirms this statistic.'},
+      {statement:'The Murugappa Group dispute was primarily about financial mismanagement.',answer:false,explanation:'It was about gender-exclusionary governance policies — Valli Arunachalam demanded board representation that the family charter reportedly denied to women.'}
+    ],
+    scenario: {
+      narrative: 'You are advising the Sharma Group, a ₹2,000 Cr textiles conglomerate in Surat. The 78-year-old founder, Rameshbhai, has three sons. The eldest runs operations, the middle son manages finance, and the youngest recently returned from Wharton wanting to launch a D2C brand. Rameshbhai says "My sons will figure it out — we are a united family." He resists creating formal governance structures.',
+      choices: [
+        {text:'Agree with Rameshbhai — strong family bonds are more important than paperwork.',outcome:'bad',result:'Two years later, Rameshbhai passes away suddenly. The eldest claims he was "promised" leadership. The middle son discovers financial irregularities. The youngest threatens to start a competing brand. With no charter, no succession plan, and no conflict resolution mechanism, the family is in court within 18 months. The business loses 40% of its value.'},
+        {text:'Share the statistics on family business survival and present case studies of similar families.',outcome:'mixed',result:'Rameshbhai is moved by the Ambani case study — he knew Dhirubhai personally. He agrees to "think about it" but doesn\'t act immediately. You\'ve planted the seed but haven\'t secured commitment. The urgency isn\'t felt until a health scare six months later, and by then some damage to family dynamics has already begun.'},
+        {text:'Propose a facilitated family retreat where all stakeholders discuss roles, expectations, and the future — positioned not as distrust but as a legacy-building exercise.',outcome:'good',result:'Framing it as "building your legacy" rather than "preventing disaster" resonates with Rameshbhai\'s pride. The retreat surfaces important conversations. The youngest\'s D2C idea gets structured as an incubated business unit. Clear succession criteria are drafted. Within a year, the family has a working charter and a governance calendar. Rameshbhai calls it "the best decision I ever made for the family."'}
+      ]
+    }
+  },
+  {
+    id: 2,
+    title: 'Anatomy of a Family Charter',
+    icon: '🏛️',
+    subtopics: ['Vision & Values','Family Governance','Business Governance','Ownership & Employment','Succession & Conflict','Wealth & Exit'],
+    content: `
+<div class="module-header animate-in">
+  <div class="module-number">Module Two</div>
+  <h1 class="module-title">Anatomy of a Family Charter</h1>
+  <p class="module-subtitle">Deconstructing the essential components that make a family charter comprehensive, enforceable, and enduring.</p>
+</div>
+
+<h2>Vision & Values Statement</h2>
+<p>Every family charter begins with the foundational question: <strong>"What do we stand for, and what kind of family-business relationship do we want?"</strong></p>
+<p>The Vision & Values statement is not corporate boilerplate — it must authentically capture the family's ethos. For Indian families, this often draws from deeply held principles:</p>
+<ul>
+  <li><strong>Dharma</strong> — ethical conduct and duty in business dealings</li>
+  <li><strong>Seva</strong> — service to community and employees</li>
+  <li><strong>Parampara</strong> — respecting tradition while embracing progress</li>
+  <li><strong>Kutumb</strong> — family unity as the foundation of enterprise</li>
+</ul>
+
+<div class="callout callout-info">
+  <h4>Practical Note</h4>
+  <p>The values statement should be specific enough to guide decisions. "We value integrity" is generic. "We will never compromise product quality for short-term margin, even if competitors do" is actionable.</p>
+</div>
+
+<h2>Family Governance Structure</h2>
+<p>A well-designed family governance architecture typically has three layers:</p>
+
+<h3>1. Family Assembly</h3>
+<p>The broadest forum — includes all adult family members (typically 18+), including spouses. Meets 1-2 times per year. Functions:</p>
+<ul>
+  <li>Communication forum — sharing business updates, financial performance</li>
+  <li>Education — NextGen programmes, financial literacy sessions</li>
+  <li>Social bonding — family retreats, celebrations, philanthropy coordination</li>
+  <li>Voting on charter amendments (typically requires supermajority)</li>
+</ul>
+
+<h3>2. Family Council</h3>
+<p>The executive body of family governance — typically 5-9 members elected or nominated from the broader family. Meets quarterly. Functions:</p>
+<ul>
+  <li>Implementing charter provisions and policies</li>
+  <li>Mediating family disputes before they escalate</li>
+  <li>Evaluating family member employment applications</li>
+  <li>Managing the family office and philanthropy</li>
+  <li>Liaising with the company board on family matters</li>
+</ul>
+
+<h3>3. Family Office</h3>
+<p>The professional arm managing the family's non-business wealth, tax planning, estate management, and administrative needs. Depending on scale, this can be a single advisor or a fully staffed organization.</p>
+
+<div class="callout callout-takeaway">
+  <h4>Key Takeaway</h4>
+  <p>The Family Council is the bridge between the family and the business. Its independence and authority must be clearly defined to prevent it from becoming either a rubber stamp or a shadow board.</p>
+</div>
+
+<h2>Business Governance</h2>
+<p>The charter must clearly delineate business governance structures:</p>
+<ul>
+  <li><strong>Board Composition:</strong> Minimum number of independent directors, maximum family representation, criteria for board appointment</li>
+  <li><strong>Advisory Boards:</strong> Industry experts, former bureaucrats, domain specialists who provide guidance without fiduciary liability</li>
+  <li><strong>Management Structure:</strong> Clear organizational hierarchy, reporting lines, and authority levels</li>
+  <li><strong>Decision Rights Matrix:</strong> Which decisions need family council approval, which need board approval, which management can take independently</li>
+</ul>
+
+<h2>Ownership Policies</h2>
+<p>Perhaps the most contentious section — ownership policies govern who can own shares and under what conditions:</p>
+<ul>
+  <li><strong>Shareholding Structure:</strong> How shares are distributed across branches, classes of shares (voting/non-voting)</li>
+  <li><strong>Transfer Restrictions:</strong> Right of First Refusal (ROFR), tag-along and drag-along rights</li>
+  <li><strong>Buyback Mechanisms:</strong> How the family/business will buy back shares from exiting members, valuation methodology</li>
+  <li><strong>Dividend Policy:</strong> Minimum dividend commitments to non-working shareholders</li>
+  <li><strong>Pledge Restrictions:</strong> Rules around pledging family shares as collateral</li>
+</ul>
+
+<h2>Employment Policies for Family Members</h2>
+<p>This section prevents the "entitlement trap" — where family members assume they have a right to a corner office regardless of qualification:</p>
+<ul>
+  <li><strong>Educational Qualifications:</strong> Minimum degree requirements, preferred institutions, relevant specializations</li>
+  <li><strong>External Experience:</strong> Mandatory 3-5 years working outside the family business before joining</li>
+  <li><strong>Entry Process:</strong> Formal application, interview by independent committee, probation period</li>
+  <li><strong>Compensation:</strong> Market-benchmarked salaries — no premium or discount for family name</li>
+  <li><strong>Performance Reviews:</strong> Same KPI framework as non-family executives</li>
+  <li><strong>Exit/Termination:</strong> Clear underperformance criteria and exit process</li>
+</ul>
+
+<div class="callout callout-warning">
+  <h4>Common Pitfall</h4>
+  <p>Many charters set aspirational employment criteria but include a grandfather clause exempting current family members. This creates a two-tier system that breeds resentment. Apply standards uniformly or not at all.</p>
+</div>
+
+<h2>Succession Planning Framework</h2>
+<p>Succession is not an event — it's a multi-year process:</p>
+<div class="timeline">
+  <div class="timeline-item"><h4>Identify (5-7 years before)</h4><p>Identify potential successors from within and outside the family. Assess competencies, interest, and leadership potential.</p></div>
+  <div class="timeline-item"><h4>Develop (3-5 years before)</h4><p>Structured development — leadership training, rotational assignments, mentorship under current leaders, exposure to board governance.</p></div>
+  <div class="timeline-item"><h4>Test (2-3 years before)</h4><p>Give candidate(s) significant P&L responsibility. Evaluate performance objectively against pre-defined metrics.</p></div>
+  <div class="timeline-item"><h4>Transition (1-2 years)</h4><p>Gradual handover with the incumbent moving to a chairman/advisory role. Clear communication to all stakeholders.</p></div>
+  <div class="timeline-item"><h4>Embed (Post-transition)</h4><p>New leader establishes authority. Predecessor available for counsel but not interference. Regular review by the board.</p></div>
+</div>
+
+<h2>Conflict Resolution Mechanisms</h2>
+<p>Every charter must include a dispute resolution escalation ladder:</p>
+<ol>
+  <li><strong>Direct Discussion:</strong> Parties attempt to resolve the matter directly</li>
+  <li><strong>Family Council Mediation:</strong> The council mediates as a neutral body</li>
+  <li><strong>External Mediation:</strong> A pre-appointed external mediator facilitates resolution</li>
+  <li><strong>Arbitration:</strong> Binding arbitration by a pre-agreed panel, under agreed rules (e.g., SIAC, ICC)</li>
+  <li><strong>Last Resort:</strong> Buyout/exit provisions triggered if arbitration fails</li>
+</ol>
+
+<h2>Wealth Management & Philanthropy</h2>
+<p>The charter should address how wealth beyond the business is managed:</p>
+<ul>
+  <li><strong>Family Office mandate:</strong> Investment policy, risk tolerance, asset allocation guidelines</li>
+  <li><strong>Philanthropy:</strong> Family foundation, CSR alignment, individual vs. collective giving</li>
+  <li><strong>Lifestyle provisions:</strong> Guidelines on family assets (homes, cars, clubs), expense policies</li>
+  <li><strong>Trust structures:</strong> Irrevocable trusts for wealth preservation, education trusts for grandchildren</li>
+</ul>
+
+<h2>Exit & Liquidity Provisions</h2>
+<p>Not every family member will want to remain invested forever. The charter must provide dignified exit options:</p>
+<ul>
+  <li>Voluntary exit with fair valuation (typically trailing 12-month average or independent valuation)</li>
+  <li>Cooling-off period before exit becomes effective</li>
+  <li>Non-compete and non-solicitation clauses post-exit</li>
+  <li>Installment buyback options if lump-sum payment would strain the business</li>
+</ul>
+`,
+    quiz: [
+      {q:'What are the three layers of family governance structure?',options:['Board, Management, Employees','Family Assembly, Family Council, Family Office','Shareholders, Directors, Managers','Karta, Coparceners, Dependents'],correct:1,explanation:'The three-layer family governance structure consists of the Family Assembly (broadest), Family Council (executive), and Family Office (professional arm).'},
+      {q:'What is the recommended mandatory external experience before joining the family business?',options:['1 year','2 years','3-5 years','No external experience needed'],correct:2,explanation:'Best practice is 3-5 years of external work experience to build independent credibility and skills.'},
+      {q:'What is the first step in the conflict resolution escalation ladder?',options:['File a lawsuit','External mediation','Direct discussion between parties','Arbitration'],correct:2,explanation:'The first step is always direct discussion, before escalating to family council mediation, external mediation, and finally arbitration.'},
+      {q:'What is a "Right of First Refusal" (ROFR)?',options:['Right to refuse attending family meetings','Right for existing shareholders to match third-party offers before shares sold externally','Right to refuse dividend payments','Right to refuse board nominations'],correct:1,explanation:'ROFR gives existing shareholders the right to match any third-party offer before shares can be sold to outsiders — a key transfer restriction in family businesses.'}
+    ],
+    tfQuestions: [
+      {statement:'The Family Assembly typically meets quarterly.',answer:false,explanation:'The Family Assembly (the broadest forum) typically meets 1-2 times per year. The Family Council meets quarterly.'},
+      {statement:'Family member compensation should be market-benchmarked with no premium or discount for the family name.',answer:true,explanation:'Best practice is market-benchmarked salaries to prevent entitlement and ensure fairness.'},
+      {statement:'Succession planning should begin 1 year before the transition.',answer:false,explanation:'Succession is a 5-7 year process starting with identification of potential successors, not a last-minute event.'},
+      {statement:'Tag-along rights protect minority shareholders by allowing them to join a majority sale on the same terms.',answer:true,explanation:'Tag-along rights ensure minority shareholders can participate in a sale on the same terms as the majority, protecting their interests.'}
+    ],
+    dragDrop: {
+      instruction: 'Match each governance body to its primary function:',
+      items: [
+        {id:'dd1',text:'Family Assembly'},
+        {id:'dd2',text:'Family Council'},
+        {id:'dd3',text:'Family Office'},
+        {id:'dd4',text:'Board of Directors'}
+      ],
+      targets: [
+        {id:'dt1',label:'Communication & education forum',correctItem:'dd1'},
+        {id:'dt2',label:'Executive family governance body',correctItem:'dd2'},
+        {id:'dt3',label:'Wealth & tax management',correctItem:'dd3'},
+        {id:'dt4',label:'Business fiduciary oversight',correctItem:'dd4'}
+      ]
+    }
+  },
+  {
+    id: 3,
+    title: 'The Professionalization Journey',
+    icon: '🚀',
+    subtopics: ['Four Stages','Ownership vs Management','Professional Leadership','Institutional Processes','Regulatory Compliance','Case Studies'],
+    content: `
+<div class="module-header animate-in">
+  <div class="module-number">Module Three</div>
+  <h1 class="module-title">The Professionalization Journey</h1>
+  <p class="module-subtitle">Navigating the transformation from founder-driven operations to institutional governance — without losing the entrepreneurial DNA.</p>
+</div>
+
+<h2>The Four Stages of Professionalization</h2>
+<p>Family businesses evolve through distinct governance stages. Understanding where you are — and where you need to go — is critical:</p>
+
+<div class="timeline">
+  <div class="timeline-item">
+    <h4>Stage 1: Founder-Led</h4>
+    <p>The founder makes all decisions. No formal structures. Speed is the advantage. The business IS the founder. Common in first-generation businesses under ₹100 Cr revenue.</p>
+  </div>
+  <div class="timeline-item">
+    <h4>Stage 2: Family-Managed</h4>
+    <p>Multiple family members hold key positions. Informal coordination through family dinners. Some systems emerge but family loyalty trumps professional competence. Typical ₹100-1000 Cr businesses.</p>
+  </div>
+  <div class="timeline-item">
+    <h4>Stage 3: Family-Governed</h4>
+    <p>Family retains board control but professional managers run operations. Clear governance structures separate ownership from management. The charter is active. ₹1,000-10,000 Cr businesses.</p>
+  </div>
+  <div class="timeline-item">
+    <h4>Stage 4: Professionally Managed</h4>
+    <p>Institutional governance. Professional CEO and C-suite. Family as engaged shareholders with governance oversight. Independent board majority. Best-in-class companies like Godrej, Wipro, Marico.</p>
+  </div>
+</div>
+
+<div class="callout callout-info">
+  <h4>Practical Note</h4>
+  <p>Most Indian family businesses today are at Stage 1 or 2. The leap to Stage 3 is the most critical and emotionally difficult — it requires the founder to voluntarily cede operational control.</p>
+</div>
+
+<h2>Separating Ownership from Management</h2>
+<p>This is the single most important concept in family business professionalization. The principle is simple but the execution is extraordinarily difficult:</p>
+<ul>
+  <li><strong>Ownership rights:</strong> Dividends, capital appreciation, governance voice through board representation, information access</li>
+  <li><strong>Management rights:</strong> Day-to-day decision-making, strategy execution, people management, P&L accountability</li>
+</ul>
+<p>The two must be separated because the skills required to be a good owner (strategic thinking, patience, governance) are different from the skills needed to be a good manager (execution, people skills, domain expertise).</p>
+
+<div class="pull-quote">
+  "The best thing a family can do for its business is to be a great owner. The best thing a business can do for the family is to deliver great returns. Conflating these roles serves neither."
+  <cite>— John Ward, Family Business Expert</cite>
+</div>
+
+<h2>Role of Professional Leadership</h2>
+<p>Bringing in a professional CEO is the most visible signal of professionalization. Key considerations:</p>
+<ul>
+  <li><strong>When:</strong> When the business complexity exceeds the family's professional capabilities, or when no family member is qualified/interested in the CEO role</li>
+  <li><strong>Selection:</strong> Independent search process (not "my friend's son from Rotary Club"), clear mandate, competitive compensation with ESOPs</li>
+  <li><strong>Authority:</strong> The professional CEO must have genuine authority. If every decision still routes through the family patriarch's living room, the professionalization is theatre.</li>
+  <li><strong>Tenure:</strong> Minimum 3-year commitment with clear performance milestones. Quick turnover destroys institutional memory.</li>
+</ul>
+
+<h2>Building Institutional Processes</h2>
+<p>Professionalization requires systematizing what was previously informal:</p>
+<ul>
+  <li><strong>HR:</strong> Formal recruitment, structured compensation (no more "adjust karo" salary setting), performance management systems, talent development pipelines</li>
+  <li><strong>Finance:</strong> ERP implementation, management accounting (not just statutory compliance), budgeting discipline, audit committee oversight</li>
+  <li><strong>Compliance:</strong> Statutory compliance frameworks, risk management systems, internal audit function, whistleblower mechanisms</li>
+  <li><strong>Strategy:</strong> Annual planning cycles, market intelligence, competitor analysis — moving from "gut feel" to "data-driven"</li>
+</ul>
+
+<h2>Regulatory Compliance for Listed Entities</h2>
+<p>For family businesses going public or already listed, compliance requirements are extensive:</p>
+<ul>
+  <li><strong>SEBI LODR:</strong> Board composition (minimum independent directors), audit committee requirements, related party transaction approvals, promoter shareholding disclosures</li>
+  <li><strong>Companies Act 2013:</strong> Director qualifications, CSR obligations (2% of average net profits), related party transactions (Section 188), restrictions on loans to directors</li>
+  <li><strong>Promoter Group Regulations:</strong> Shareholding disclosure requirements, insider trading restrictions, promoter re-classification rules</li>
+</ul>
+
+<div class="callout callout-warning">
+  <h4>Common Pitfall</h4>
+  <p>Many family businesses treat compliance as a checkbox exercise rather than a governance upgrade. This creates a dangerous gap between form and substance — the structures exist on paper but don't function in practice.</p>
+</div>
+
+<h2>Case Studies in Professionalization</h2>
+
+<div class="case-study" onclick="this.classList.toggle('open')">
+  <div class="case-study-header">
+    <h4>📋 Godrej — From Family Run to Professionally Governed</h4>
+    <span class="case-study-toggle">▼</span>
+  </div>
+  <div class="case-study-body"><div class="case-study-content">
+    <p>The Godrej family has managed a remarkably smooth multi-generational transition. Key elements of their approach:</p>
+    <ul>
+      <li>Clear family constitution with well-defined governance structures</li>
+      <li>Professional CEOs running operating companies (Godrej Consumer, Godrej Properties)</li>
+      <li>Family members in governance roles, not operational roles (unless qualified)</li>
+      <li>Strong independent director representation across group companies</li>
+      <li>Structured brand licensing and holding company arrangements</li>
+    </ul>
+    <p>The recent amicable division between the Adi Godrej and Nadir Godrej branches demonstrated how a well-governed family can separate interests without destroying value.</p>
+  </div></div>
+</div>
+
+<div class="case-study" onclick="this.classList.toggle('open')">
+  <div class="case-study-header">
+    <h4>📋 Wipro — Azim Premji's Institutional Legacy</h4>
+    <span class="case-study-toggle">▼</span>
+  </div>
+  <div class="case-study-body"><div class="case-study-content">
+    <p>Wipro under Azim Premji represents the gold standard in transitioning from a family-managed to a professionally-managed company:</p>
+    <ul>
+      <li>Professional CEO succession — from founder to professional CEO (Abidali Neemuchwala, then Thierry Delaporte, now Srinivas Pallia)</li>
+      <li>Strong governance culture with independent board oversight</li>
+      <li>Premji's personal transition from operator to steward to philanthropist</li>
+      <li>Rishad Premji's role clearly defined as chairman, not shadow CEO</li>
+      <li>Philanthropy institutionalized through the Azim Premji Foundation — one of India's largest endowments</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="case-study" onclick="this.classList.toggle('open')">
+  <div class="case-study-header">
+    <h4>📋 Marico — Harsh Mariwala's Textbook Transition</h4>
+    <span class="case-study-toggle">▼</span>
+  </div>
+  <div class="case-study-body"><div class="case-study-content">
+    <p>Harsh Mariwala's transition at Marico is a textbook case of founder-led professionalization:</p>
+    <ul>
+      <li>Voluntarily stepped down as MD and moved to a non-executive chairman role</li>
+      <li>Professional CEO (Saugata Gupta) given full operational authority</li>
+      <li>Created ASCENT — a platform for other promoters to learn professionalization</li>
+      <li>Family members must qualify for any role — no entitlement</li>
+      <li>Clear separation between family wealth and company treasury</li>
+    </ul>
+    <p>Mariwala has publicly stated that his children will only lead the company if they are the most qualified candidates — not because of their surname.</p>
+  </div></div>
+</div>
+`,
+    quiz: [
+      {q:'At which stage does the family retain board control but professional managers run operations?',options:['Stage 1: Founder-Led','Stage 2: Family-Managed','Stage 3: Family-Governed','Stage 4: Professionally Managed'],correct:2,explanation:'Stage 3 (Family-Governed) is where the family retains governance/board control while professional managers handle day-to-day operations.'},
+      {q:'What is the minimum CSR obligation under Companies Act 2013?',options:['1% of revenue','2% of average net profits','5% of EBITDA','No mandatory requirement'],correct:1,explanation:'Companies meeting the threshold must spend at least 2% of average net profits of the preceding three years on CSR activities.'},
+      {q:'Which company is cited as the "gold standard" in professional CEO succession?',options:['Godrej','Reliance','Wipro','Marico'],correct:2,explanation:'Wipro under Azim Premji is described as the gold standard for transitioning from family-managed to professionally-managed through multiple professional CEO successions.'},
+      {q:'What is the most important concept in family business professionalization?',options:['Hiring consultants','Going public on the stock exchange','Separating ownership from management','Bringing in independent directors'],correct:2,explanation:'Separating ownership from management is described as the single most important concept — recognizing that ownership and management require different skill sets.'}
+    ],
+    tfQuestions: [
+      {statement:'Most Indian family businesses today are at Stage 3 or 4 of professionalization.',answer:false,explanation:'Most Indian family businesses today are at Stage 1 (Founder-Led) or Stage 2 (Family-Managed).'},
+      {statement:'Harsh Mariwala of Marico has stated his children will only lead if they are the most qualified candidates.',answer:true,explanation:'Mariwala has publicly said his children will only lead Marico if they are the most qualified — not because of their surname.'},
+      {statement:'A professional CEO must route all decisions through the family patriarch to maintain family authority.',answer:false,explanation:'If every decision routes through the family patriarch, the professionalization is "theatre" — the professional CEO must have genuine authority.'},
+      {statement:'The leap from Stage 2 to Stage 3 is the most critical and emotionally difficult transition.',answer:true,explanation:'Moving from Family-Managed to Family-Governed requires the founder to voluntarily cede operational control, which is extraordinarily difficult.'}
+    ],
+    scenario: {
+      narrative: 'The Kapoor Group (₹5,000 Cr auto components) has been family-managed for two generations. The current MD, Vikram Kapoor (62), wants to retire in 3 years. His daughter Ananya (34, MBA from INSEAD, 6 years at McKinsey) wants to be the next MD. His nephew Rohit (38, has been in the business for 15 years, runs the largest plant) also expects the role. There is no succession plan, no charter, and the board has no independent directors.',
+      choices: [
+        {text:'Appoint Ananya as she has better education and external experience — education should be the primary criterion.',outcome:'mixed',result:'Ananya has the credentials but not the institutional knowledge. Rohit, who has run the largest plant for 15 years, feels betrayed and threatens to leave, taking key client relationships with him. The workforce, loyal to Rohit, resists the new leadership. While Ananya eventually builds credibility, the transition costs the company 2 years of growth and its best plant manager.'},
+        {text:'Appoint Rohit based on seniority and tenure — he knows the business inside out.',outcome:'mixed',result:'Rohit knows operations but struggles with strategic transformation. His style is old-school — he resists digitization and new market entry. Ananya leaves to join a competitor. The board (all family friends) rubber-stamps his decisions. Within 3 years, the company loses market share as competitors adopt Industry 4.0 manufacturing.'},
+        {text:'Implement a structured succession process: form an independent board committee, define CEO competency requirements, evaluate both candidates objectively, and consider whether a professional CEO might be the best interim option.',outcome:'good',result:'The independent committee defines clear competency requirements. Both Ananya and Rohit are assessed, along with two external candidates. The committee recommends Ananya as CEO of a new high-growth vertical while Rohit becomes COO of the core business, reporting to a professional CEO hired for 3 years to guide the transition. Both find roles that match their strengths. Vikram moves to Chairman. The company\'s market cap doubles in 4 years.'}
+      ]
+    }
+  },
+  {
+    id: 4,
+    title: 'Drafting Process & Stakeholder Alignment',
+    icon: '✍️',
+    subtopics: ['Step-by-Step Process','Facilitating Discussions','External Advisors','Building Consensus','Handling Dissent','Legal Formalization'],
+    content: `
+<div class="module-header animate-in">
+  <div class="module-number">Module Four</div>
+  <h1 class="module-title">Drafting Process & Stakeholder Alignment</h1>
+  <p class="module-subtitle">The art and science of creating a charter that every family member actually owns — not just signs.</p>
+</div>
+
+<h2>The Eight-Step Drafting Roadmap</h2>
+<div class="timeline">
+  <div class="timeline-item"><h4>Step 1: Champion Identification</h4><p>Identify the family member(s) who will champion the process. Usually a senior, respected figure whose motivation is legacy preservation, not personal gain.</p></div>
+  <div class="timeline-item"><h4>Step 2: Family Assessment</h4><p>Confidential one-on-one interviews with every family stakeholder. Understand individual aspirations, grievances, fears, and red lines. An external facilitator is essential for candid input.</p></div>
+  <div class="timeline-item"><h4>Step 3: Current State Mapping</h4><p>Document the existing governance reality — shareholding structure, roles, compensation, decision-making processes, existing agreements. No assumptions.</p></div>
+  <div class="timeline-item"><h4>Step 4: Family Retreat</h4><p>A structured 2-3 day offsite with all stakeholders. Present assessment findings (anonymized). Facilitate discussions on vision, values, and governance principles. Build emotional alignment before tackling specifics.</p></div>
+  <div class="timeline-item"><h4>Step 5: Working Groups</h4><p>Form sub-committees for each charter section: governance, ownership, employment, succession, conflict resolution. Each group drafts their section with advisor support.</p></div>
+  <div class="timeline-item"><h4>Step 6: Draft Circulation & Feedback</h4><p>Circulate the consolidated draft to all family members. Allow 4-6 weeks for review. Collect written feedback. Address every concern — even unreasonable ones deserve a response.</p></div>
+  <div class="timeline-item"><h4>Step 7: Negotiation & Finalization</h4><p>Second family gathering to debate contentious points. External mediator for difficult issues. Seek consensus through principled negotiation, not positional bargaining.</p></div>
+  <div class="timeline-item"><h4>Step 8: Formalization & Signing</h4><p>Legal review, notarization, signing ceremony. Make it ceremonial — this is a family covenant, not just a legal document. Annual rededication recommended.</p></div>
+</div>
+
+<h2>Facilitating Family Discussions</h2>
+<p>Family charter discussions surface suppressed emotions — sometimes decades old. The facilitator must manage:</p>
+<ul>
+  <li><strong>Power dynamics:</strong> The patriarch who dominates, the spouse who is silenced, the youngest sibling who is dismissed. Create equal voice through structured facilitation (round-robin, anonymous inputs).</li>
+  <li><strong>Generational gaps:</strong> Older generations value tradition and control; younger generations want autonomy and meritocracy. Neither is wrong — the charter must bridge both worldviews.</li>
+  <li><strong>Gender dynamics:</strong> In many Indian families, daughters and daughters-in-law are marginalized in governance discussions. A modern charter must be explicitly inclusive.</li>
+  <li><strong>Emotional landmines:</strong> "You were always father's favorite," "I built this business while you were studying abroad," "Your wife is poisoning your mind." These are real conversations that surface. The facilitator needs to acknowledge emotions without letting them derail progress.</li>
+</ul>
+
+<div class="callout callout-takeaway">
+  <h4>Key Takeaway</h4>
+  <p>The process of creating the charter is as valuable as the charter itself. The conversations, negotiations, and compromises build the family's "governance muscle" — their ability to resolve future conflicts constructively.</p>
+</div>
+
+<h2>Role of External Advisors</h2>
+<p>Three types of external expertise are typically required:</p>
+<ul>
+  <li><strong>Family Business Consultant:</strong> Specializes in family dynamics, governance design, and facilitation. Understands both the business and the emotional dimensions.</li>
+  <li><strong>Legal Advisor:</strong> Corporate lawyer with expertise in family business structuring, trust law, and shareholder agreements. Translates governance principles into enforceable legal provisions.</li>
+  <li><strong>Tax/Estate Advisor:</strong> Ensures the governance structure is tax-efficient and considers estate planning implications — HUF taxation, capital gains planning, succession duty considerations.</li>
+</ul>
+
+<h2>Building Consensus Across Generations</h2>
+<p>Consensus doesn't mean unanimity — it means reaching a decision everyone can live with. Practical techniques:</p>
+<ul>
+  <li><strong>Interest-based negotiation:</strong> Focus on underlying interests, not stated positions. "I want to be CEO" → "I want to be recognized for my contribution and have meaningful work."</li>
+  <li><strong>Trade-offs and packages:</strong> "You get board representation, I get operational autonomy." Bundle issues rather than negotiating each in isolation.</li>
+  <li><strong>Sunset clauses:</strong> Contentious provisions can include review dates — "This policy applies for 5 years and will be revisited." Reduces the pressure of permanent decisions.</li>
+  <li><strong>Principled criteria:</strong> Agree on the CRITERIA before discussing specific individuals. "What makes a good CEO?" before "Should Ananya or Rohit be CEO?"</li>
+</ul>
+
+<h2>Handling Dissent and Edge Cases</h2>
+<p>Not every family member will agree to every provision. The charter must address:</p>
+<ul>
+  <li><strong>Dissenters:</strong> What happens if one family member refuses to sign? Can they be excluded from governance while retaining ownership rights?</li>
+  <li><strong>Black sheep scenarios:</strong> Addiction, criminal behavior, bankruptcy — how does the charter protect the business from individual family member risk?</li>
+  <li><strong>Divorce:</strong> What happens to shareholding in case of divorce? Mandatory prenuptial agreements?</li>
+  <li><strong>Incapacity:</strong> Power of attorney provisions, mental incapacity clauses, guardianship for minors</li>
+</ul>
+
+<h2>Documentation & Legal Formalization</h2>
+<p>The family charter itself is typically a moral/governance document. The legal teeth come from supporting instruments:</p>
+<ul>
+  <li><strong>Shareholders' Agreement:</strong> Legally binding contract incorporating charter provisions on share transfer, voting, exit</li>
+  <li><strong>Articles of Association:</strong> Company-level governance provisions aligned with the charter</li>
+  <li><strong>Trust Deeds:</strong> For family trusts holding shares or managing family assets</li>
+  <li><strong>Employment Contracts:</strong> For family members employed in the business</li>
+  <li><strong>Buy-Sell Agreements:</strong> For implementing exit and liquidity provisions</li>
+</ul>
+`,
+    quiz: [
+      {q:'How many steps are in the recommended charter drafting roadmap?',options:['5','6','8','10'],correct:2,explanation:'The recommended roadmap has 8 steps from Champion Identification through to Formalization & Signing.'},
+      {q:'What should be done BEFORE discussing specific individuals for succession?',options:['Vote on candidates','Agree on objective criteria','Consult astrologers','Let the patriarch decide'],correct:1,explanation:'Principled criteria should be established first — "What makes a good CEO?" before "Should X or Y be CEO?"'},
+      {q:'Where does the legal enforceability of a family charter come from?',options:['The charter itself is legally binding','Supporting instruments like Shareholders Agreements','Court orders','Family tradition'],correct:1,explanation:'The charter is typically a moral/governance document. Legal enforceability comes from supporting instruments like Shareholders Agreements, Articles of Association, and Trust Deeds.'},
+      {q:'What is the recommended review period for circulating the draft charter?',options:['1 week','2 weeks','4-6 weeks','6 months'],correct:2,explanation:'The recommended period is 4-6 weeks to allow thorough review by all family members, with written feedback collected for each concern.'}
+    ],
+    tfQuestions: [
+      {statement:'The process of creating the charter is as valuable as the charter itself.',answer:true,explanation:'The conversations, negotiations, and compromises build the family\'s governance muscle for future conflicts.'},
+      {statement:'Consensus means every family member must fully agree with every provision.',answer:false,explanation:'Consensus means reaching a decision everyone can live with — not unanimity.'},
+      {statement:'An external facilitator is optional during family assessment interviews.',answer:false,explanation:'An external facilitator is described as essential for candid input during one-on-one interviews.'},
+      {statement:'Sunset clauses can help resolve contentious provisions by including mandatory review dates.',answer:true,explanation:'Sunset clauses reduce the pressure of permanent decisions by building in review periods.'}
+    ],
+    scenario: {
+      narrative: 'During the Verma family\'s charter drafting retreat, the eldest brother Suresh (who runs the business) and his younger brother Mahesh (a silent shareholder living abroad) are at an impasse. Suresh believes family members not working in the business should receive minimal dividends to reinvest for growth. Mahesh argues he has equal ownership and is entitled to fair returns. Their widowed mother, who holds 30% and lives with Suresh, is torn. The facilitator has called a break.',
+      choices: [
+        {text:'Support Suresh — those who work deserve more. Sweat equity should be recognized.',outcome:'bad',result:'Mahesh feels cheated and hires a lawyer. He points out that as equal shareholders, dividend policy must be equitable. The mother, caught between sons, becomes a proxy in their dispute. Mahesh threatens to sell his shares to an outsider (triggering complex legal battles) or files an oppression and mismanagement case. The charter process collapses.'},
+        {text:'Support Mahesh — equal shares mean equal returns. Management compensation handles work recognition.',outcome:'mixed',result:'Suresh feels his 14-hour days are being equated with Mahesh\'s passive investment. He threatens to stop putting in effort — "Why should I kill myself if absentee shareholders get the same returns?" Morale drops. However, the principle is correct — the solution lies in better separating management compensation from ownership returns, not in conflating them.'},
+        {text:'Reframe the issue: separate management compensation from ownership returns. Suresh gets a competitive CEO salary + performance bonus. Dividends are distributed equally based on shareholding. Introduce a transparent dividend policy linked to profit thresholds.',outcome:'good',result:'This solution acknowledges both positions: Suresh\'s contribution is recognized through competitive management compensation (market-benchmarked salary + performance bonus + ESOPs). Mahesh\'s ownership rights are protected through a fair dividend policy (e.g., minimum 30% of distributable profit). The mother is relieved. Both brothers feel heard. The charter now has a clear, principled framework that can survive future disputes. This becomes the template for handling similar issues.'}
+      ]
+    }
+  },
+  {
+    id: 5,
+    title: 'Implementation & Living Document',
+    icon: '🔄',
+    subtopics: ['Rolling Out','Governance Calendar','Amendments Process','NextGen Programmes','Monitoring Compliance','When to Revisit'],
+    content: `
+<div class="module-header animate-in">
+  <div class="module-number">Module Five</div>
+  <h1 class="module-title">Implementation & Living Document</h1>
+  <p class="module-subtitle">A charter that sits in a drawer is worthless. Making governance real, disciplined, and adaptive.</p>
+</div>
+
+<h2>Rolling Out the Charter</h2>
+<p>The signing ceremony is the beginning, not the end. Implementation requires:</p>
+<ul>
+  <li><strong>Communication Plan:</strong> Every family member receives a bound copy. Key provisions are explained — not just distributed. A family meeting dedicated to walkthrough and Q&A.</li>
+  <li><strong>Governance Bodies Activation:</strong> Family Council constituted within 30 days. First meeting agenda set. Family Assembly date announced.</li>
+  <li><strong>Quick Wins:</strong> Implement 2-3 visible charter provisions immediately to build momentum — maybe the first transparent dividend distribution or the first formal family council meeting.</li>
+  <li><strong>Supporting Infrastructure:</strong> Appoint a governance secretary (can be a trusted professional) to manage logistics, minutes, and compliance tracking.</li>
+</ul>
+
+<div class="callout callout-warning">
+  <h4>Common Pitfall</h4>
+  <p>The biggest implementation failure is treating the charter as a one-time project rather than an ongoing governance discipline. Without a governance calendar and accountability mechanisms, even the best charter becomes irrelevant within 2-3 years.</p>
+</div>
+
+<h2>Governance Calendar</h2>
+<p>A structured annual calendar ensures governance discipline. Example framework:</p>
+
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-number">Q1</div><div class="stat-label">Annual Family Assembly<br>Charter compliance review<br>Philanthropy planning</div></div>
+  <div class="stat-card"><div class="stat-number">Q2</div><div class="stat-label">Family Council review<br>NextGen progress<br>Investment review</div></div>
+  <div class="stat-card"><div class="stat-number">Q3</div><div class="stat-label">Mid-year business review<br>Succession pipeline<br>Charter amendments (if any)</div></div>
+  <div class="stat-card"><div class="stat-number">Q4</div><div class="stat-label">Annual business review<br>Dividend decisions<br>Governance effectiveness audit</div></div>
+</div>
+
+<h2>Amendments Process</h2>
+<p>A family charter must be a living document. The amendment process should be:</p>
+<ul>
+  <li><strong>Proposable by:</strong> Any family member (not just the council)</li>
+  <li><strong>Review period:</strong> Minimum 60 days for circulation and feedback</li>
+  <li><strong>Approval threshold:</strong> Typically 75% supermajority of family stakeholders (not simple majority, to prevent frequent changes)</li>
+  <li><strong>Mandatory review:</strong> Full charter review every 5 years, regardless of amendments</li>
+  <li><strong>Documentation:</strong> All amendments recorded with date, rationale, and voting record</li>
+</ul>
+
+<h2>NextGen Programmes</h2>
+<p>Preparing the next generation for responsible ownership and potential leadership:</p>
+
+<h3>Structured Development Track</h3>
+<ul>
+  <li><strong>Ages 16-20:</strong> Financial literacy, family history and values, basic governance concepts. Summer internships in different parts of the business.</li>
+  <li><strong>Ages 20-25:</strong> Higher education, external career exploration. Attend Family Assembly as observers. Begin understanding shareholding and wealth management.</li>
+  <li><strong>Ages 25-30:</strong> External career building (3-5 years mandatory). If interested in joining business, begin formal entry process.</li>
+  <li><strong>Ages 30+:</strong> Eligible for family council membership. Potential board observer roles. Leadership development programmes.</li>
+</ul>
+
+<h3>Key NextGen Programme Elements</h3>
+<ul>
+  <li>Mentorship pairing with senior family members AND independent directors</li>
+  <li>Annual NextGen retreat — separate from family assembly, peer-driven</li>
+  <li>Exposure to governance through board observer programmes</li>
+  <li>Entrepreneurship support — seed funding for NextGen ventures</li>
+  <li>Cross-family networking — connect with NextGen from other business families</li>
+</ul>
+
+<div class="callout callout-takeaway">
+  <h4>Key Takeaway</h4>
+  <p>The NextGen programme serves a dual purpose: it develops future leaders AND gives non-interested family members enough understanding to be responsible shareholders. Not every NextGen needs to join the business — but every NextGen needs to be a competent owner.</p>
+</div>
+
+<h2>Monitoring Compliance</h2>
+<p>Governance is only as strong as its enforcement. Monitoring mechanisms include:</p>
+<ul>
+  <li><strong>Annual Governance Audit:</strong> Independent review of charter compliance — are meetings happening? Are policies being followed? Are employment criteria being applied?</li>
+  <li><strong>Family Council Reports:</strong> Quarterly reports to the family on governance activities, disputes addressed, decisions made</li>
+  <li><strong>Red Flag System:</strong> Any family member can raise a compliance concern confidentially with the council</li>
+  <li><strong>External Review:</strong> Every 3-5 years, engage an external family business consultant to assess governance effectiveness</li>
+</ul>
+
+<h2>When to Revisit the Charter</h2>
+<p>Beyond the mandatory 5-year review, the charter should be revisited when:</p>
+<ul>
+  <li>A generational transition occurs (new generation takes leadership)</li>
+  <li>Major business event — IPO, M&A, new business vertical, geographic expansion</li>
+  <li>Family event — marriage, divorce, death, new children reaching adulthood</li>
+  <li>Regulatory changes affecting governance requirements</li>
+  <li>A dispute that the current charter doesn't adequately address</li>
+  <li>Significant change in family wealth or business scale</li>
+</ul>
+
+<div class="completion-banner">
+  <h3>Module Complete</h3>
+  <p>You now understand the full lifecycle of a family charter — from why it matters through implementation and ongoing governance.</p>
+</div>
+`,
+    quiz: [
+      {q:'What is the recommended approval threshold for charter amendments?',options:['Simple majority (51%)','Two-thirds majority (67%)','Supermajority (75%)','Unanimous (100%)'],correct:2,explanation:'A 75% supermajority is typically recommended — high enough to prevent frequent changes but not so high that one dissenter can block needed amendments.'},
+      {q:'How often should a full charter review be conducted?',options:['Every year','Every 3 years','Every 5 years','Every 10 years'],correct:2,explanation:'A mandatory full charter review is recommended every 5 years, regardless of interim amendments.'},
+      {q:'At what age range should NextGen members begin external career building?',options:['18-22','20-25','25-30','30+'],correct:2,explanation:'Ages 25-30 is the period for mandatory external career building (3-5 years) before joining the family business.'},
+      {q:'What is the biggest implementation failure for family charters?',options:['Poor legal drafting','Treating it as a one-time project rather than ongoing discipline','Not having enough copies printed','Making it too short'],correct:1,explanation:'Without a governance calendar and accountability mechanisms, even the best charter becomes irrelevant within 2-3 years.'}
+    ],
+    tfQuestions: [
+      {statement:'The signing ceremony marks the successful completion of the charter process.',answer:false,explanation:'The signing ceremony is the beginning, not the end. Implementation, governance discipline, and ongoing review are what make the charter effective.'},
+      {statement:'Not every NextGen family member needs to join the business, but every NextGen needs to be a competent owner.',answer:true,explanation:'The NextGen programme serves a dual purpose: developing future leaders AND ensuring non-interested members can be responsible shareholders.'},
+      {statement:'Charter amendments should require a simple majority to enable agile governance.',answer:false,explanation:'A 75% supermajority is recommended to prevent frequent, destabilizing changes while still allowing necessary updates.'},
+      {statement:'An external governance effectiveness review should be conducted every 3-5 years.',answer:true,explanation:'Engaging an external family business consultant periodically ensures objective assessment of governance health.'}
+    ],
+    scenario: {
+      narrative: 'The Patel family signed their charter 3 years ago. It\'s working well — Family Council meets quarterly, dividends are being distributed per policy. But now Devika Patel (32, third generation) wants to launch an AI-driven logistics startup using ₹50 Cr from the family office. The charter has no provisions for NextGen entrepreneurship funding. Her uncle, who runs the core manufacturing business, sees this as a waste of money. Her father supports her but won\'t override his brother.',
+      choices: [
+        {text:'Deny the request — the charter doesn\'t cover it, so it shouldn\'t be done until the next formal review.',outcome:'mixed',result:'By the letter of the charter, this is correct. But Devika is frustrated and starts seeking external funding, diluting the family\'s potential ownership in what could be a high-growth venture. Two years later, her startup (funded by a VC) is valued at ₹500 Cr. The family missed the opportunity because of rigid charter interpretation. The lesson: charters must enable, not just restrict.'},
+        {text:'Approve the funding immediately — the family should support NextGen innovation.',outcome:'bad',result:'Bypassing the charter for one family member sets a dangerous precedent. Next quarter, another cousin requests ₹30 Cr for a restaurant chain. Then another for a crypto fund. Without formal criteria, the family office becomes a personal ATM. The uncle who objected loses trust in the charter and starts making side deals of his own. The governance framework unravels.'},
+        {text:'Propose a charter amendment for a structured NextGen Venture Fund with clear criteria — investment limits, governance oversight, milestones for continued funding. Fast-track the amendment process given the opportunity urgency.',outcome:'good',result:'The Family Council convenes a special session. They draft a NextGen Venture Fund provision: maximum ₹75 Cr across all ventures, each capped at ₹25 Cr initial commitment, with milestone-based tranches, board observer rights for the family, and 3-year performance review. Devika gets her funding through a transparent process. The cousin with the restaurant idea can apply too — but must meet the same criteria. The charter evolves, governance is strengthened, and NextGen engagement increases.'}
+      ]
+    }
+  },
+  {
+    id: 6,
+    title: 'Interactive Charter Builder',
+    icon: '🔨',
+    subtopics: ['Vision & Values','Family Governance','Business Governance','Ownership Policies','Employment & Succession','Review & Preview'],
+    content: '<div class="module-header animate-in"><div class="module-number">Module Six</div><h1 class="module-title">Interactive Charter Builder</h1><p class="module-subtitle">Draft a sample family charter using the guided builder below. Each section provides templates and guidance.</p></div>'
+  }
+];
+
+const BUILDER_STEPS = [
+  {
+    title: 'Vision & Values',
+    fields: [
+      {id:'familyName',type:'text',label:'Family Name',hint:'e.g., The Sharma Family'},
+      {id:'businessName',type:'text',label:'Business/Group Name',hint:'e.g., Sharma Industries Group'},
+      {id:'foundedYear',type:'text',label:'Year Founded',hint:'e.g., 1972'},
+      {id:'vision',type:'textarea',label:'Family Vision Statement',hint:'What does your family aspire to be and achieve across generations? e.g., "To build enduring enterprises that create value for all stakeholders while preserving family unity and living our values of integrity, innovation, and service."'},
+      {id:'values',type:'textarea',label:'Core Values (list 4-6)',hint:'e.g., Integrity in all dealings, Excellence in execution, Respect for every family member, Stewardship of resources for future generations, Service to community'}
+    ]
+  },
+  {
+    title: 'Family Governance',
+    fields: [
+      {id:'assemblyFrequency',type:'select',label:'Family Assembly Frequency',hint:'How often will all family members convene?',options:['Annually','Twice a year','Quarterly']},
+      {id:'councilSize',type:'select',label:'Family Council Size',hint:'How many members on the executive governing body?',options:['3 members','5 members','7 members','9 members']},
+      {id:'councilTenure',type:'select',label:'Council Member Tenure',hint:'How long does each council term last?',options:['2 years','3 years','5 years']},
+      {id:'councilSelection',type:'select',label:'Council Selection Method',hint:'How are council members chosen?',options:['Elected by Family Assembly','Nominated by branches (one per branch)','Combination of elected and nominated','Rotating among branches']},
+      {id:'familyOffice',type:'select',label:'Family Office Structure',hint:'How will family wealth be professionally managed?',options:['Single Family Office (dedicated staff)','Multi-Family Office (shared services)','Advisory model (external advisors)','Not applicable at current scale']}
+    ]
+  },
+  {
+    title: 'Business Governance',
+    fields: [
+      {id:'boardSize',type:'select',label:'Board Size',hint:'Total number of board directors',options:['5 directors','7 directors','9 directors','11 directors']},
+      {id:'independentDirs',type:'select',label:'Minimum Independent Directors',hint:'What proportion should be independent?',options:['At least one-third','At least half','At least two-thirds']},
+      {id:'ceoSelection',type:'select',label:'CEO Selection Approach',hint:'How will the CEO be chosen?',options:['Best qualified family member','Open to family and professionals equally','Professional CEO preferred, family in governance','Family CEO with professional COO']},
+      {id:'boardMeetings',type:'select',label:'Board Meeting Frequency',hint:'Minimum board meetings per year',options:['4 per year (quarterly)','6 per year','Monthly']},
+      {id:'decisionRights',type:'textarea',label:'Key Decision Rights',hint:'Which decisions need board vs. management vs. family council approval? e.g., "Investments over ₹50 Cr require board approval. New business verticals require family council consent. Related party transactions require independent director committee approval."'}
+    ]
+  },
+  {
+    title: 'Ownership Policies',
+    fields: [
+      {id:'shareTransfer',type:'select',label:'Share Transfer Restrictions',hint:'Can family shares be sold freely?',options:['ROFR to family members only','ROFR to family, then company buyback','No transfer outside family permitted','Free transfer with 90-day notice']},
+      {id:'dividendPolicy',type:'select',label:'Dividend Policy',hint:'Minimum dividend commitment',options:['Minimum 20% of distributable profits','Minimum 30% of distributable profits','Minimum 40% of distributable profits','At board discretion (no minimum)']},
+      {id:'pledgePolicy',type:'select',label:'Share Pledge Policy',hint:'Can family members pledge their shares?',options:['No pledging permitted','Pledging up to 20% with council approval','Pledging permitted with board disclosure','No restrictions on pledging']},
+      {id:'valuationMethod',type:'select',label:'Exit Valuation Methodology',hint:'How will shares be valued for buyback?',options:['Independent valuation (Big 4 firm)','Trailing 12-month average market price','Book value with goodwill premium','Formula-based (revenue + profit multiple)']},
+      {id:'exitNotice',type:'select',label:'Exit Notice Period',hint:'How much notice before a family member can exit?',options:['6 months','12 months','18 months','24 months']}
+    ]
+  },
+  {
+    title: 'Employment & Succession',
+    fields: [
+      {id:'minEducation',type:'select',label:'Minimum Education for Family Employees',hint:'Minimum qualification to join the business',options:['Graduate degree','Postgraduate/MBA preferred','No formal requirement','Professional qualification (CA/CS/Engineering)']},
+      {id:'externalExp',type:'select',label:'Mandatory External Experience',hint:'Years of work outside family business before joining',options:['No requirement','Minimum 2 years','Minimum 3 years','Minimum 5 years']},
+      {id:'compensation',type:'select',label:'Family Member Compensation',hint:'How are family employees compensated?',options:['Market-benchmarked (no premium/discount)','Market rate + 10% family premium','Below market (family duty discount)','At discretion of managing family member']},
+      {id:'performanceReview',type:'select',label:'Performance Review Process',hint:'How are family employees evaluated?',options:['Same process as all employees','Independent committee review','Board-level review for senior family members','Informal family assessment']},
+      {id:'successionTimeline',type:'select',label:'Succession Planning Horizon',hint:'How far in advance should succession be planned?',options:['3 years before transition','5 years before transition','7 years before transition','Ongoing rolling process']}
+    ]
+  },
+  {
+    title: 'Conflict Resolution & Review',
+    fields: [
+      {id:'mediationType',type:'select',label:'Primary Mediation Approach',hint:'First escalation after direct discussion fails',options:['Family Council mediation','External professional mediator','Elder family member arbitration','Independent advisory board']},
+      {id:'arbitration',type:'select',label:'Binding Arbitration Forum',hint:'If mediation fails, where is arbitration conducted?',options:['SIAC (Singapore)','ICC (Paris)','Indian Arbitration (MCIA Mumbai)','Ad-hoc arbitration panel']},
+      {id:'amendmentThreshold',type:'select',label:'Amendment Approval Threshold',hint:'Votes needed to amend the charter',options:['Simple majority (51%)','Two-thirds (67%)','Supermajority (75%)','Unanimous consent']},
+      {id:'reviewCycle',type:'select',label:'Mandatory Full Review Cycle',hint:'How often is the entire charter formally reviewed?',options:['Every 3 years','Every 5 years','Every 7 years','Every 10 years']},
+      {id:'additionalNotes',type:'textarea',label:'Additional Provisions or Notes',hint:'Any other provisions, special circumstances, or notes for the charter. e.g., "Philanthropy commitment of 5% of family dividends to the family foundation. Annual family retreat in December. NextGen mentorship programme starting at age 18."'}
+    ]
+  }
+];
+
+
+const GAME_SCENARIOS = [
+  {
+    generation: 'Generation 1 — The Founder\'s Dilemma',
+    title: 'The Succession Question',
+    text: 'You are Harishbhai Mehra, 72, founder of the Mehra Group — a ₹3,000 Cr conglomerate spanning textiles, real estate, and a growing FMCG brand. You built everything from a single handloom unit in Ahmedabad. You have two sons: Arjun (45, runs textiles, traditional) and Karan (38, runs FMCG, aggressive innovator), and a daughter Priya (42, successful lawyer, not in the business but holds 15% shares). Your health is declining. Everyone is watching.',
+    choices: [
+      {
+        label: 'Option A',
+        text: 'Appoint Arjun as Chairman — he\'s the eldest and has been in the business longest. Tradition matters.',
+        effects: {business:-5, harmony:-15, governance:-10, legacy:-10},
+        outcome: 'Arjun takes the helm but struggles with the FMCG business he doesn\'t understand. Karan feels passed over and starts a rival FMCG brand. Priya quietly sides with Karan, threatening legal action over her shareholding rights being ignored in governance decisions. The family fractures along predictable lines.'
+      },
+      {
+        label: 'Option B',
+        text: 'Split the group — give each child their vertical. Arjun gets textiles, Karan gets FMCG, Priya gets a cash buyout.',
+        effects: {business:0, harmony:-5, governance:-5, legacy:-5},
+        outcome: 'The split provides clarity but destroys synergies. The shared services (warehouse, logistics, finance team) become contested. Priya resents the cash buyout — she wanted ongoing ownership. Real estate, the most valuable vertical, becomes a bitter tug-of-war. Without a charter governing the separation, it takes 3 years and ₹40 Cr in legal fees to complete.'
+      },
+      {
+        label: 'Option C',
+        text: 'Engage a family business consultant to facilitate a charter process before making any succession decision. Create governance structures first.',
+        effects: {business:10, harmony:10, governance:15, legacy:15},
+        outcome: 'The consultant runs individual assessments, then a family retreat. Key outcome: Arjun becomes Chairman of the holding company (his strength is relationships and reputation). Karan becomes Group CEO (his strength is execution and growth). Priya joins the board as a non-executive director, bringing governance expertise. A professional CFO is hired. The charter defines clear authority boundaries. The transition takes 18 months but is orderly.'
+      }
+    ]
+  },
+  {
+    generation: 'Generation 1 — The Founder\'s Dilemma',
+    title: 'The Outsider CEO',
+    text: 'The charter process suggested hiring a professional CEO for the textiles division (Arjun wants to focus on the holding company). You\'ve identified an excellent candidate — Rajesh Nair, ex-President of a leading textile company. But your long-time GM, Bhagwandas (30 years of service, loyal, competent but not visionary), expected the role.',
+    choices: [
+      {
+        label: 'Option A',
+        text: 'Hire Rajesh Nair. Bhagwandas will understand — business is business.',
+        effects: {business:10, harmony:-10, governance:5, legacy:0},
+        outcome: 'Rajesh brings strategic vision and modernizes operations. But Bhagwandas, humiliated, leaves and takes three key managers with him. The workforce, loyal to Bhagwandas, passively resists the new CEO. It takes 18 months of culture battles before Rajesh stabilizes the division. Revenue dips 15% before recovering.'
+      },
+      {
+        label: 'Option B',
+        text: 'Promote Bhagwandas — loyalty should be rewarded. He knows the business.',
+        effects: {business:-10, harmony:5, governance:-10, legacy:-5},
+        outcome: 'Bhagwandas maintains stability but misses the shift to technical textiles. Competitors invest in automation; Mehra Textiles falls behind. Three years later, the division needs a turnaround — and now it\'s harder to attract a professional CEO because the role is seen as "reporting to family loyalists."'
+      },
+      {
+        label: 'Option C',
+        text: 'Hire Rajesh as CEO but create a structured transition: make Bhagwandas Vice Chairman (advisory, respected role), give him a generous retention package, and publicly honor his 30 years. Let him mentor Rajesh for 6 months.',
+        effects: {business:10, harmony:5, governance:10, legacy:10},
+        outcome: 'Bhagwandas feels honored. Rajesh gets the benefit of institutional knowledge. The workforce sees continuity alongside change. Bhagwandas retires gracefully after 18 months with a family-funded pension. Rajesh\'s modernization plan gets workforce buy-in because it came with Bhagwandas\'s tacit blessing.'
+      }
+    ]
+  },
+  {
+    generation: 'Generation 2 — The Growth Challenge',
+    title: 'The IPO Decision',
+    text: 'Five years have passed. Under the new governance structure, the FMCG division has grown to ₹2,000 Cr revenue. Investment bankers are proposing an IPO. Karan (now Group CEO) is excited — it will fund expansion and create a currency for acquisitions. But Arjun (Chairman) worries about losing control, regulatory scrutiny, and public disclosure of family compensation. Priya (board member) sees governance benefits but worries about family privacy.',
+    choices: [
+      {
+        label: 'Option A',
+        text: 'Go ahead with the IPO. Growth requires capital and professionalization demands public accountability.',
+        effects: {business:15, harmony:-5, governance:10, legacy:5},
+        outcome: 'The IPO is successful — ₹800 Cr raised at a premium valuation. But the family isn\'t prepared for public company life. Analysts question family member compensation. SEBI scrutinizes related party transactions between group companies. A journalist publishes the family\'s lifestyle expenses. Arjun is furious about the loss of privacy. The governance structures prove essential but stress-tested.'
+      },
+      {
+        label: 'Option B',
+        text: 'Reject the IPO. Stay private, maintain control and privacy. Raise debt or PE funding instead.',
+        effects: {business:-5, harmony:5, governance:-5, legacy:0},
+        outcome: 'The family avoids public scrutiny but private equity investors demand board seats and exit timelines. The PE fund\'s 5-year horizon clashes with the family\'s generational thinking. Growth slows because debt capacity is limited. Competitors who went public use their stock as M&A currency and gain market share.'
+      },
+      {
+        label: 'Option C',
+        text: 'IPO the FMCG division only, keeping the holding company private. Use the charter to define clear boundaries between public company governance and family governance.',
+        effects: {business:10, harmony:10, governance:15, legacy:10},
+        outcome: 'This hybrid approach works brilliantly. The FMCG company gets public market capital and credibility. The holding company retains family privacy and control of non-listed assets. SEBI LODR compliance is limited to the listed entity. The charter is updated to define the relationship between the holding company and listed subsidiary — a model other family businesses start studying.'
+      }
+    ]
+  },
+  {
+    generation: 'Generation 2 — The Growth Challenge',
+    title: 'The In-Law Crisis',
+    text: 'Arjun\'s wife Meera has been demanding that her brother Sanjay (a real estate broker) be given a senior role in the Mehra Group\'s property division. Arjun, caught between his wife and the charter\'s employment policies, is stress-eating through board meetings. Meera argues that "other business families accommodate in-laws" and that the charter\'s external experience requirement is "elitist." Sanjay has no relevant qualifications but is family.',
+    choices: [
+      {
+        label: 'Option A',
+        text: 'Accommodate Sanjay — family peace matters more than charter compliance.',
+        effects: {business:-10, harmony:0, governance:-15, legacy:-10},
+        outcome: 'Sanjay gets a VP title in the real estate division. He\'s out of his depth but protected by his connection to the Chairman. Professional managers in the division are demoralized. Two key executives resign. Karan is furious — "If we bend rules for Arjun\'s in-laws, my wife\'s cousin will expect the same." The charter becomes a joke. Other family members start pushing their nominees.'
+      },
+      {
+        label: 'Option B',
+        text: 'Refuse outright — the charter is clear: employment criteria apply to everyone, including in-laws.',
+        effects: {business:5, harmony:-15, governance:10, legacy:0},
+        outcome: 'The charter is upheld, but Meera makes Arjun\'s life miserable. She starts lobbying other family spouses, creating a "wives\' coalition" that views the charter as excluding them. Arjun, under domestic pressure, becomes a less effective Chairman. The family dynamic suffers even though the governance decision was correct.'
+      },
+      {
+        label: 'Option C',
+        text: 'Uphold the charter\'s employment criteria but offer Sanjay a structured path: he can apply for a role if he gets relevant credentials and 2 years of experience at another real estate firm. Meanwhile, offer him a consultancy engagement (not employment) for specific projects.',
+        effects: {business:5, harmony:5, governance:10, legacy:10},
+        outcome: 'This "firm but fair" approach preserves the charter\'s integrity while giving Sanjay a genuine pathway. The consultancy role lets him prove himself without undermining governance. Meera is partially satisfied — her brother isn\'t rejected, he\'s redirected. Sanjay actually thrives in the consulting role and, after gaining experience, applies formally and is accepted on merit. The charter\'s employment criteria are validated, not violated.'
+      }
+    ]
+  },
+  {
+    generation: 'Generation 2 — The Growth Challenge',
+    title: 'The Philanthropy Debate',
+    text: 'The Mehra family charter includes a philanthropy commitment of 5% of family dividends to the Mehra Foundation. Karan wants to redirect the foundation\'s focus from traditional temple donations to education technology — funding coding bootcamps in rural Gujarat. Arjun believes the family\'s dharmic commitments (temple renovation, anna daan) should continue as they have for generations. Priya supports education but wants the foundation to focus on girls\' education specifically.',
+    choices: [
+      {
+        label: 'Option A',
+        text: 'Let Karan modernize the foundation — education creates more lasting impact than temple donations.',
+        effects: {business:0, harmony:-10, governance:0, legacy:5},
+        outcome: 'Arjun feels his religious values are being dismissed. The local community that benefited from temple donations feels abandoned. Arjun starts making personal donations to temples, depleting his personal wealth and creating resentment that family resources go one way while his own money goes another. The modernization works but at a family cost.'
+      },
+      {
+        label: 'Option B',
+        text: 'Maintain traditional philanthropic commitments — changing everything too fast alienates the elder generation.',
+        effects: {business:0, harmony:0, governance:-5, legacy:-5},
+        outcome: 'The foundation continues temple donations and anna daan. It\'s meaningful but doesn\'t create scalable social impact. Karan and Priya lose interest in foundation work. The NextGen sees philanthropy as an obligation rather than an opportunity. The Mehra Foundation becomes a tax-planning vehicle rather than a genuine force for change.'
+      },
+      {
+        label: 'Option C',
+        text: 'Restructure: allocate 40% to traditional commitments (dharmic/religious), 40% to education (combining Karan and Priya\'s ideas — coding + girls\' education), and 20% to an innovation fund that NextGen can direct. Review allocations every 3 years.',
+        effects: {business:5, harmony:10, governance:10, legacy:15},
+        outcome: 'Everyone sees their values reflected. Arjun\'s dharmic commitments are honored. Karan and Priya channel their ideas through the education allocation. The NextGen fund gives younger family members their first experience managing resources for social impact. The foundation becomes a source of family pride rather than contention. A governance model emerges that other family foundations study.'
+      }
+    ]
+  },
+  {
+    generation: 'Generation 3 — The Legacy Test',
+    title: 'The NextGen Rebellion',
+    text: 'A decade later. Arjun\'s son Vikram (28, MBA from Stanford) and Karan\'s daughter Aisha (25, design degree from Parsons) represent the third generation. Vikram wants to launch a D2C wellness brand using family capital. Aisha wants to create a sustainability-focused venture. Both are frustrated with the "boring" core businesses. They argue the charter\'s mandatory 5-year external experience rule is outdated in the startup era. "Zuckerberg didn\'t need 5 years at someone else\'s company," Vikram argues.',
+    choices: [
+      {
+        label: 'Option A',
+        text: 'Waive the external experience rule — the startup ecosystem is different. Fund their ventures directly.',
+        effects: {business:-5, harmony:-5, governance:-15, legacy:-5},
+        outcome: 'Vikram\'s D2C brand burns through ₹20 Cr in 18 months with no product-market fit. Without external experience, he\'s never faced accountability outside the family bubble. Aisha\'s venture has more promise but she struggles with basic operational discipline. Other NextGen members demand similar funding. The chartered experience requirement — designed to build resilience — was discarded for the wrong reasons.'
+      },
+      {
+        label: 'Option B',
+        text: 'Enforce the rule strictly — 5 years external, no exceptions. The charter exists for a reason.',
+        effects: {business:0, harmony:-10, governance:5, legacy:-5},
+        outcome: 'Vikram, frustrated, moves to Bangalore and joins a competitor\'s D2C brand — taking his ideas and energy with him. Aisha goes to work for a sustainability consultancy in London and may never return. The family retains its governance discipline but loses its most entrepreneurial NextGen members. By the time they\'re eligible, the market opportunities may have passed.'
+      },
+      {
+        label: 'Option C',
+        text: 'Amend the charter to create a "NextGen Ventures" track: 2 years external experience (not 5), then eligibility for the family\'s ₹50 Cr innovation fund with milestone-based tranches, mentorship, and board oversight. Frame it as evolving the charter, not breaking it.',
+        effects: {business:10, harmony:10, governance:10, legacy:15},
+        outcome: 'The charter amendment passes with 80% support. Vikram completes 2 years at a leading D2C company (humbling but invaluable), then launches his wellness brand with ₹15 Cr seed funding and quarterly milestone reviews. Aisha\'s sustainability venture is incubated within the group, eventually becoming the group\'s ESG strategy arm. Both ventures benefit from the group\'s distribution network and credibility. The NextGen feels the charter works FOR them, not against them.'
+      }
+    ]
+  },
+  {
+    generation: 'Generation 3 — The Legacy Test',
+    title: 'The Existential Crisis',
+    text: 'The Mehra Group is now a ₹15,000 Cr enterprise. But a crisis hits: a major fraud is discovered in the real estate division — a senior professional manager has siphoned ₹200 Cr through fake vendors over 5 years. The media is brutal. SEBI issues a show-cause notice to the listed FMCG entity for inadequate internal controls. Family members blame each other. Karan (Group CEO) faces calls to resign. The charter\'s governance mechanisms face their ultimate test.',
+    choices: [
+      {
+        label: 'Option A',
+        text: 'Circle the wagons — hire a PR firm, minimize disclosure, protect the family name at all costs.',
+        effects: {business:-15, harmony:-5, governance:-20, legacy:-15},
+        outcome: 'The cover-up attempt backfires spectacularly. Whistleblowers leak documents to the media. SEBI escalates the inquiry. Institutional investors dump the listed company\'s stock (40% crash). Criminal proceedings are initiated. The family\'s reputation — built over two generations — is destroyed not by the fraud, but by the attempted cover-up. The charter\'s conflict resolution mechanisms are irrelevant when the family prioritizes secrecy over governance.'
+      },
+      {
+        label: 'Option B',
+        text: 'Full transparency: disclose the fraud completely, cooperate with authorities, terminate the responsible manager, and commission an independent forensic audit.',
+        effects: {business:5, harmony:-10, governance:15, legacy:10},
+        outcome: 'Painful but principled. The stock drops 20% on disclosure but recovers within 6 months as investors gain confidence in the governance response. The forensic audit reveals control gaps that are systematically fixed. SEBI reduces penalties due to proactive cooperation. Karan offers to resign but the board (with independent director majority) asks him to stay to lead the remediation. The family\'s governance credibility actually increases post-crisis.'
+      },
+      {
+        label: 'Option C',
+        text: 'Full transparency AND use this as a catalyst to strengthen governance: independent forensic audit, whistleblower mechanism upgrade, rotate audit firms, separate the real estate division into an independent entity with its own governance, and commission an external review of all group governance.',
+        effects: {business:10, harmony:0, governance:20, legacy:15},
+        outcome: 'This "never again" approach transforms the crisis into a governance milestone. The comprehensive response earns the respect of regulators, investors, and media. The group\'s governance standards are cited in ISB case studies. The family charter is amended to include crisis management protocols, mandatory audit rotation, and enhanced whistleblower protections. Karan emerges as a leader who "didn\'t waste a good crisis." The legacy is strengthened by how the family handled adversity.'
+      }
+    ]
+  },
+  {
+    generation: 'Generation 3 — The Legacy Test',
+    title: 'The Final Reckoning',
+    text: 'Twenty years after the first charter was drafted, the Mehra family gathers for their annual Family Assembly. Three generations are represented. The business has weathered storms and grown. The question now: should the family continue as operators, transition to pure governance/ownership, or consider a strategic exit (sale to a global conglomerate offering 35x earnings)?',
+    choices: [
+      {
+        label: 'Option A',
+        text: 'Sell to the global conglomerate. Take the generational wealth and diversify. The family\'s legacy is secure.',
+        effects: {business:-5, harmony:0, governance:0, legacy:-10},
+        outcome: 'The sale generates ₹40,000 Cr for the family. But the Mehra name disappears from the business within 3 years. 6,000 employees who worked for "the Mehra family" now work for a multinational. The family, suddenly with enormous liquidity but no operating purpose, struggles with identity. Some invest wisely; others drift. The charter becomes a historical document rather than a living one. Was it worth building an institution just to sell it?'
+      },
+      {
+        label: 'Option B',
+        text: 'Continue as operator-owners. The business IS the family\'s identity. Never sell.',
+        effects: {business:5, harmony:-5, governance:-5, legacy:5},
+        outcome: 'The family retains its identity and purpose. But the refusal to even consider alternatives becomes its own rigidity. Market dynamics shift — the textiles division needs ₹2,000 Cr investment to modernize. The family is asset-rich but cash-poor. The "never sell" dogma prevents smart portfolio decisions. Some NextGen members feel trapped in a business they didn\'t choose.'
+      },
+      {
+        label: 'Option C',
+        text: 'Restructure: sell the commoditized textiles division (harvest value), retain the high-growth FMCG and tech ventures, create a family investment office for diversification, and strengthen the charter for a pure governance/ownership model.',
+        effects: {business:15, harmony:10, governance:15, legacy:20},
+        outcome: 'This strategic evolution — selling what\'s mature, growing what\'s dynamic, and building new — captures the best of all worlds. The textiles sale funds both business growth and family wealth diversification. The Mehra name remains on the FMCG brand (now a household name). NextGen ventures create new growth engines. The family transitions from operators to strategic owners — exactly what the charter was designed to enable. At the 20th anniversary Family Assembly, three generations toast to a legacy that\'s not just preserved but transformed.'
+      }
+    ]
+  }
+];
+
+
+class FamilyCharterApp {
+  constructor() {
+    this.currentModule = null;
+    this.currentView = 'welcome';
+    this.completed = JSON.parse(localStorage.getItem('fct_completed') || '[]');
+    this.xp = parseInt(localStorage.getItem('fct_xp') || '0');
+    this.quizResults = JSON.parse(localStorage.getItem('fct_quizResults') || '{}');
+    this.builderData = JSON.parse(localStorage.getItem('fct_builder') || '{}');
+    this.builderStep = 0;
+    this.achievements = JSON.parse(localStorage.getItem('fct_achievements') || '[]');
+    this.gameState = null;
+    this.dragData = null;
+    this.init();
+  }
+
+  init() {
+    this.renderNav();
+    this.renderGlossary();
+    this.updateProgress();
+    this.showWelcome();
+  }
+
+  renderNav() {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = MODULES.map(m => {
+      const done = this.completed.includes(m.id);
+      const active = this.currentModule === m.id;
+      return `<div class="nav-item ${active ? 'active' : ''} ${done ? 'completed' : ''}" onclick="app.navigateModule(${m.id})">
+        <span class="nav-icon">${done ? '✓' : m.icon}</span>
+        <span>${m.title}</span>
+        ${done ? '<span class="nav-check">✓</span>' : ''}
+      </div>`;
+    }).join('');
+  }
+
+  renderGlossary(filter = '') {
+    const list = document.getElementById('glossary-list');
+    const filtered = GLOSSARY.filter(g =>
+      g.term.toLowerCase().includes(filter.toLowerCase()) ||
+      g.def.toLowerCase().includes(filter.toLowerCase())
+    );
+    list.innerHTML = filtered.map(g =>
+      `<div class="glossary-term"><h4>${g.term}</h4><p>${g.def}</p></div>`
+    ).join('');
+  }
+
+  filterGlossary(val) { this.renderGlossary(val); }
+
+  toggleGlossary() {
+    document.getElementById('glossary-overlay').classList.toggle('show');
+    document.getElementById('glossary-panel').classList.toggle('show');
+  }
+
+  toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  updateProgress() {
+    const pct = Math.round((this.completed.length / MODULES.length) * 100);
+    document.getElementById('progress-pct').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('xp-count').textContent = this.xp;
+  }
+
+  addXP(amount, reason) {
+    this.xp += amount;
+    localStorage.setItem('fct_xp', this.xp);
+    this.updateProgress();
+  }
+
+  showAchievement(title, desc) {
+    if (this.achievements.includes(title)) return;
+    this.achievements.push(title);
+    localStorage.setItem('fct_achievements', JSON.stringify(this.achievements));
+    const popup = document.getElementById('achievement-popup');
+    document.getElementById('achievement-title').textContent = '⬥ ' + title;
+    document.getElementById('achievement-desc').textContent = desc;
+    popup.classList.add('show');
+    setTimeout(() => popup.classList.remove('show'), 3500);
+  }
+
+  completeModule(id) {
+    if (!this.completed.includes(id)) {
+      this.completed.push(id);
+      localStorage.setItem('fct_completed', JSON.stringify(this.completed));
+      this.addXP(100, 'Module completed');
+      this.renderNav();
+      this.updateProgress();
+      if (this.completed.length === 1) this.showAchievement('First Steps', 'Completed your first module');
+      if (this.completed.length === MODULES.length) this.showAchievement('Charter Master', 'Completed all modules!');
+    }
+  }
+
+  showWelcome() {
+    this.currentView = 'welcome';
+    this.currentModule = null;
+    this.renderNav();
+    document.getElementById('breadcrumb').innerHTML = 'Home';
+    document.getElementById('topbar-info').textContent = '';
+    const area = document.getElementById('content-area');
+    area.innerHTML = `
+      <div class="welcome">
+        <h1>Family Charter Mastery</h1>
+        <p>A comprehensive executive programme on creating, implementing, and sustaining Family Charters for Indian family businesses navigating the transition to professional governance.</p>
+        <button class="welcome-start" onclick="app.navigateModule(1)">Begin the Programme</button>
+        <div class="welcome-modules">
+          ${MODULES.map(m => `
+            <div class="welcome-module-card" onclick="app.navigateModule(${m.id})">
+              <div class="wm-num">${m.icon}</div>
+              <div class="wm-title">${m.title}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+  }
+
+  navigateModule(id) {
+    this.currentModule = id;
+    this.currentView = 'module';
+    this.renderNav();
+    const mod = MODULES.find(m => m.id === id);
+    document.getElementById('breadcrumb').innerHTML = `<span onclick="app.showWelcome()" style="cursor:pointer">Home</span> / ${mod.title}`;
+    document.getElementById('topbar-info').textContent = `Module ${id} of ${MODULES.length}`;
+    const area = document.getElementById('content-area');
+
+    let html = mod.content;
+
+    // Add interactive exercises based on module
+    if (id === 6) {
+      html += this.renderBuilder();
+    } else {
+      // Add scenario exercise
+      if (mod.scenario) {
+        html += this.renderScenario(mod.scenario, id);
+      }
+      // Add drag & drop if available
+      if (mod.dragDrop) {
+        html += this.renderDragDrop(mod.dragDrop, id);
+      }
+      // Add True/False rapid fire
+      if (mod.tfQuestions) {
+        html += this.renderTrueFalse(mod.tfQuestions, id);
+      }
+      // Add standard quiz
+      if (mod.quiz) {
+        html += this.renderQuiz(mod.quiz, id);
+      }
+      // Navigation
+      html += `<div style="display:flex;justify-content:space-between;margin-top:40px;">`;
+      if (id > 1) html += `<button class="btn-secondary" onclick="app.navigateModule(${id-1})">← Previous Module</button>`;
+      else html += `<div></div>`;
+      if (id < MODULES.length) html += `<button class="btn-primary" onclick="app.navigateModule(${id+1})">Next Module →</button>`;
+      else html += `<button class="btn-primary" onclick="app.showWelcome()">Back to Home</button>`;
+      html += `</div>`;
+    }
+
+    area.innerHTML = html;
+
+    // Initialize drag & drop listeners
+    if (mod.dragDrop) this.initDragDrop(id);
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+    // Close sidebar on mobile
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+  // ─── STANDARD QUIZ ───
+  renderQuiz(questions, modId) {
+    const prevResult = this.quizResults[modId];
+    if (prevResult) {
+      return `<div class="quiz-section">
+        <h3>Knowledge Check</h3>
+        <span class="quiz-type-label">Multiple Choice</span>
+        <div class="quiz-score">You scored ${prevResult.score}/${prevResult.total} (${Math.round(prevResult.score/prevResult.total*100)}%)</div>
+        <button class="quiz-submit" onclick="app.resetQuiz(${modId})" style="display:block;margin:0 auto;">Retake Quiz</button>
+      </div>`;
+    }
+    return `<div class="quiz-section" id="quiz-${modId}">
+      <h3>Knowledge Check</h3>
+      <span class="quiz-type-label">Multiple Choice · ${questions.length} Questions</span>
+      <div id="quiz-questions-${modId}">
+        ${questions.map((q, i) => `
+          <div class="quiz-question-block" id="qq-${modId}-${i}" style="display:${i === 0 ? 'block' : 'none'}">
+            <p class="quiz-question"><strong>Q${i+1}.</strong> ${q.q}</p>
+            <div class="quiz-options">
+              ${q.options.map((opt, j) => `
+                <div class="quiz-option" data-qi="${i}" data-oi="${j}" onclick="app.selectAnswer(${modId},${i},${j})">${opt}</div>
+              `).join('')}
+            </div>
+            <button class="quiz-submit" id="qsub-${modId}-${i}" disabled onclick="app.submitAnswer(${modId},${i})">Submit Answer</button>
+            <div class="quiz-explanation" id="qexp-${modId}-${i}">${q.explanation}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div id="quiz-final-${modId}" style="display:none;"></div>
+    </div>`;
+  }
+
+  selectAnswer(modId, qi, oi) {
+    const block = document.getElementById(`qq-${modId}-${qi}`);
+    if (block.dataset.answered) return;
+    block.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+    block.querySelectorAll('.quiz-option')[oi].classList.add('selected');
+    block.dataset.selected = oi;
+    document.getElementById(`qsub-${modId}-${qi}`).disabled = false;
+  }
+
+  submitAnswer(modId, qi) {
+    const mod = MODULES.find(m => m.id === modId);
+    const q = mod.quiz[qi];
+    const block = document.getElementById(`qq-${modId}-${qi}`);
+    if (block.dataset.answered) return;
+    block.dataset.answered = 'true';
+    const selected = parseInt(block.dataset.selected);
+    const options = block.querySelectorAll('.quiz-option');
+    options[q.correct].classList.add('correct');
+    if (selected !== q.correct) options[selected].classList.add('incorrect');
+    else this.addXP(25, 'Correct answer');
+    document.getElementById(`qexp-${modId}-${qi}`).classList.add('show');
+    document.getElementById(`qsub-${modId}-${qi}`).style.display = 'none';
+
+    // Show next question or results
+    setTimeout(() => {
+      if (qi < mod.quiz.length - 1) {
+        document.getElementById(`qq-${modId}-${qi+1}`).style.display = 'block';
+        document.getElementById(`qq-${modId}-${qi+1}`).scrollIntoView({behavior:'smooth', block:'center'});
+      } else {
+        this.showQuizResults(modId);
+      }
+    }, 1500);
+  }
+
+  showQuizResults(modId) {
+    const mod = MODULES.find(m => m.id === modId);
+    let score = 0;
+    mod.quiz.forEach((q, i) => {
+      const block = document.getElementById(`qq-${modId}-${i}`);
+      if (parseInt(block.dataset.selected) === q.correct) score++;
+    });
+    const result = {score, total: mod.quiz.length};
+    this.quizResults[modId] = result;
+    localStorage.setItem('fct_quizResults', JSON.stringify(this.quizResults));
+    const pct = Math.round(score / mod.quiz.length * 100);
+    const final = document.getElementById(`quiz-final-${modId}`);
+    final.style.display = 'block';
+    final.innerHTML = `<div class="quiz-score">${pct >= 75 ? '🎉' : '📚'} You scored ${score}/${mod.quiz.length} (${pct}%)</div>
+      <p style="text-align:center;color:var(--text-secondary)">${pct >= 75 ? 'Excellent! Module completed.' : pct >= 50 ? 'Good effort! Module completed.' : 'Review the material and try again.'}</p>
+      ${pct >= 50 ? '<p style="text-align:center;color:var(--success);font-size:13px;">+100 XP for module completion</p>' : ''}`;
+    if (pct >= 50) this.completeModule(modId);
+    if (pct === 100) this.showAchievement('Perfect Score', `Scored 100% on Module ${modId} quiz`);
+  }
+
+  resetQuiz(modId) {
+    delete this.quizResults[modId];
+    localStorage.setItem('fct_quizResults', JSON.stringify(this.quizResults));
+    this.navigateModule(modId);
+  }
+
+  // ─── TRUE/FALSE RAPID FIRE ───
+  renderTrueFalse(questions, modId) {
+    return `<div class="quiz-section" id="tf-${modId}">
+      <h3>Rapid Fire: True or False</h3>
+      <span class="quiz-type-label">Speed Round · ${questions.length} Statements</span>
+      <div id="tf-streak-${modId}" class="quiz-streak" style="display:none">🔥 Streak: <span id="tf-streak-val-${modId}">0</span></div>
+      <div id="tf-container-${modId}">
+        <div class="tf-card" id="tf-card-${modId}">
+          <p class="tf-statement" id="tf-statement-${modId}">${questions[0].statement}</p>
+          <div class="tf-buttons">
+            <button class="tf-btn tf-btn-true" onclick="app.answerTF(${modId},true)">TRUE</button>
+            <button class="tf-btn tf-btn-false" onclick="app.answerTF(${modId},false)">FALSE</button>
+          </div>
+          <div id="tf-result-${modId}"></div>
+        </div>
+      </div>
+      <div id="tf-progress-${modId}" style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:8px;">Question 1 of ${questions.length}</div>
+      <div id="tf-final-${modId}" style="display:none;"></div>
+    </div>`;
+  }
+
+  answerTF(modId, answer) {
+    const mod = MODULES.find(m => m.id === modId);
+    if (!this._tfState) this._tfState = {};
+    if (!this._tfState[modId]) this._tfState[modId] = {current: 0, score: 0, streak: 0};
+    const state = this._tfState[modId];
+    const q = mod.tfQuestions[state.current];
+    const correct = answer === q.answer;
+    const resultEl = document.getElementById(`tf-result-${modId}`);
+
+    if (correct) {
+      state.score++;
+      state.streak++;
+      this.addXP(15, 'True/False correct');
+      resultEl.innerHTML = `<div class="tf-result correct-r">✓ Correct! ${q.explanation}</div>`;
+    } else {
+      state.streak = 0;
+      resultEl.innerHTML = `<div class="tf-result wrong-r">✗ Incorrect. ${q.explanation}</div>`;
+    }
+
+    if (state.streak > 1) {
+      document.getElementById(`tf-streak-${modId}`).style.display = 'inline-flex';
+      document.getElementById(`tf-streak-val-${modId}`).textContent = state.streak;
+    }
+    if (state.streak >= 4) this.showAchievement('On Fire', '4+ correct streak in True/False');
+
+    // Disable buttons
+    const container = document.getElementById(`tf-container-${modId}`);
+    container.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+
+    setTimeout(() => {
+      state.current++;
+      if (state.current < mod.tfQuestions.length) {
+        document.getElementById(`tf-statement-${modId}`).textContent = mod.tfQuestions[state.current].statement;
+        document.getElementById(`tf-result-${modId}`).innerHTML = '';
+        document.getElementById(`tf-progress-${modId}`).textContent = `Question ${state.current + 1} of ${mod.tfQuestions.length}`;
+        container.querySelectorAll('.tf-btn').forEach(b => b.disabled = false);
+      } else {
+        const pct = Math.round(state.score / mod.tfQuestions.length * 100);
+        document.getElementById(`tf-container-${modId}`).style.display = 'none';
+        document.getElementById(`tf-progress-${modId}`).style.display = 'none';
+        document.getElementById(`tf-streak-${modId}`).style.display = 'none';
+        document.getElementById(`tf-final-${modId}`).style.display = 'block';
+        document.getElementById(`tf-final-${modId}`).innerHTML = `
+          <div class="quiz-score">${pct >= 75 ? '⚡' : '📖'} Rapid Fire: ${state.score}/${mod.tfQuestions.length} (${pct}%)</div>
+          <p style="text-align:center;color:var(--text-secondary)">${pct >= 75 ? 'Lightning fast and accurate!' : 'Good attempt — review the explanations above.'}</p>`;
+        delete this._tfState[modId];
+      }
+    }, 2200);
+  }
+
+  // ─── DRAG & DROP ───
+  renderDragDrop(dd, modId) {
+    return `<div class="quiz-section" id="dd-${modId}">
+      <h3>Match the Concepts</h3>
+      <span class="quiz-type-label">Drag & Drop</span>
+      <p class="quiz-question">${dd.instruction}</p>
+      <div class="drag-zone" id="dd-source-${modId}">
+        ${dd.items.sort(() => Math.random() - 0.5).map(item =>
+          `<div class="drag-item" draggable="true" data-id="${item.id}" id="di-${modId}-${item.id}">${item.text}</div>`
+        ).join('')}
+      </div>
+      <div id="dd-targets-${modId}">
+        ${dd.targets.map(t =>
+          `<div class="drop-target" data-target="${t.id}" data-correct="${t.correctItem}" id="dt-${modId}-${t.id}">
+            <span class="label">${t.label}</span>
+          </div>`
+        ).join('')}
+      </div>
+      <button class="quiz-submit" id="dd-check-${modId}" onclick="app.checkDragDrop(${modId})" style="margin-top:16px;display:none;">Check Answers</button>
+      <div id="dd-result-${modId}"></div>
+    </div>`;
+  }
+
+  initDragDrop(modId) {
+    const mod = MODULES.find(m => m.id === modId);
+    if (!mod.dragDrop) return;
+    const sourceZone = document.getElementById(`dd-source-${modId}`);
+    if (!sourceZone) return;
+
+    const items = sourceZone.querySelectorAll('.drag-item');
+    const targets = document.querySelectorAll(`#dd-targets-${modId} .drop-target`);
+
+    items.forEach(item => {
+      item.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', item.dataset.id);
+        item.style.opacity = '0.5';
+      });
+      item.addEventListener('dragend', () => { item.style.opacity = '1'; });
+      // Touch support
+      item.addEventListener('touchstart', (e) => {
+        this.dragData = item.dataset.id;
+        item.style.opacity = '0.5';
+      });
+    });
+
+    targets.forEach(target => {
+      target.addEventListener('dragover', (e) => { e.preventDefault(); target.classList.add('over'); });
+      target.addEventListener('dragleave', () => { target.classList.remove('over'); });
+      target.addEventListener('drop', (e) => {
+        e.preventDefault();
+        target.classList.remove('over');
+        const itemId = e.dataTransfer.getData('text/plain');
+        this.placeDragItem(modId, itemId, target);
+      });
+      // Touch support
+      target.addEventListener('touchend', (e) => {
+        if (this.dragData) {
+          this.placeDragItem(modId, this.dragData, target);
+          this.dragData = null;
+        }
+      });
+    });
+  }
+
+  placeDragItem(modId, itemId, target) {
+    const mod = MODULES.find(m => m.id === modId);
+    const item = mod.dragDrop.items.find(i => i.id === itemId);
+    if (!item) return;
+    // Remove any existing item in this target
+    const existing = target.querySelector('.dropped-item');
+    if (existing) {
+      const prevId = existing.dataset.id;
+      const prevItem = document.getElementById(`di-${modId}-${prevId}`);
+      if (prevItem) prevItem.classList.remove('placed');
+      existing.remove();
+    }
+    // Place item
+    const el = document.createElement('span');
+    el.className = 'dropped-item';
+    el.dataset.id = itemId;
+    el.textContent = item.text;
+    el.style.cursor = 'pointer';
+    el.onclick = () => {
+      el.remove();
+      document.getElementById(`di-${modId}-${itemId}`).classList.remove('placed');
+      this.checkAllPlaced(modId);
+    };
+    target.appendChild(el);
+    document.getElementById(`di-${modId}-${itemId}`).classList.add('placed');
+    this.checkAllPlaced(modId);
+  }
+
+  checkAllPlaced(modId) {
+    const mod = MODULES.find(m => m.id === modId);
+    const allPlaced = mod.dragDrop.targets.every(t => {
+      const target = document.getElementById(`dt-${modId}-${t.id}`);
+      return target && target.querySelector('.dropped-item');
+    });
+    document.getElementById(`dd-check-${modId}`).style.display = allPlaced ? 'inline-block' : 'none';
+  }
+
+  checkDragDrop(modId) {
+    const mod = MODULES.find(m => m.id === modId);
+    let score = 0;
+    mod.dragDrop.targets.forEach(t => {
+      const target = document.getElementById(`dt-${modId}-${t.id}`);
+      const dropped = target.querySelector('.dropped-item');
+      if (dropped && dropped.dataset.id === t.correctItem) {
+        target.classList.add('correct-drop');
+        score++;
+      } else {
+        target.classList.add('incorrect-drop');
+      }
+    });
+    this.addXP(score * 20, 'Drag & drop');
+    document.getElementById(`dd-check-${modId}`).style.display = 'none';
+    document.getElementById(`dd-result-${modId}`).innerHTML =
+      `<div class="quiz-score" style="font-size:20px;margin-top:16px;">${score}/${mod.dragDrop.targets.length} correct matches</div>`;
+    if (score === mod.dragDrop.targets.length) this.showAchievement('Perfect Match', 'All drag & drop matches correct');
+  }
+
+  // ─── SCENARIO ───
+  renderScenario(scenario, modId) {
+    return `<div class="quiz-section" id="scenario-${modId}">
+      <h3>Scenario Exercise</h3>
+      <span class="quiz-type-label">Decision Simulator</span>
+      <div class="scenario-box">
+        <p class="scenario-narrative">${scenario.narrative}</p>
+        <div class="scenario-choices" id="scenario-choices-${modId}">
+          ${scenario.choices.map((c, i) => `
+            <div class="scenario-choice" onclick="app.chooseScenario(${modId},${i})">${c.text}</div>
+          `).join('')}
+        </div>
+        <div class="scenario-outcome" id="scenario-outcome-${modId}"></div>
+      </div>
+    </div>`;
+  }
+
+  chooseScenario(modId, choiceIdx) {
+    const mod = MODULES.find(m => m.id === modId);
+    const choice = mod.scenario.choices[choiceIdx];
+    const choices = document.querySelectorAll(`#scenario-choices-${modId} .scenario-choice`);
+    choices.forEach((c, i) => {
+      if (i === choiceIdx) c.classList.add('chosen');
+      c.style.pointerEvents = 'none';
+    });
+    const outcomeEl = document.getElementById(`scenario-outcome-${modId}`);
+    outcomeEl.className = `scenario-outcome show ${choice.outcome}`;
+    outcomeEl.innerHTML = `<strong>${choice.outcome === 'good' ? '✓ Strong Choice' : choice.outcome === 'mixed' ? '⚠ Partial Solution' : '✗ Suboptimal Choice'}</strong><br>${choice.result}`;
+    if (choice.outcome === 'good') this.addXP(50, 'Best scenario choice');
+    else if (choice.outcome === 'mixed') this.addXP(20, 'Scenario attempted');
+    else this.addXP(10, 'Scenario attempted');
+  }
+
+  // ─── CHARTER BUILDER ───
+  renderBuilder() {
+    const step = BUILDER_STEPS[this.builderStep];
+    let html = `<div class="builder-steps">
+      ${BUILDER_STEPS.map((s, i) => `
+        <div class="builder-step ${i === this.builderStep ? 'active' : ''} ${this.isBuilderStepDone(i) ? 'done' : ''}" onclick="app.goBuilderStep(${i})">${s.title}</div>
+      `).join('')}
+    </div>`;
+
+    if (this.builderStep < BUILDER_STEPS.length) {
+      html += `<h2>${step.title}</h2>`;
+      step.fields.forEach(f => {
+        const val = this.builderData[f.id] || '';
+        html += `<div class="builder-field">
+          <label>${f.label}</label>
+          <div class="hint">${f.hint}</div>`;
+        if (f.type === 'text') {
+          html += `<input type="text" value="${val}" onchange="app.saveField('${f.id}',this.value)">`;
+        } else if (f.type === 'textarea') {
+          html += `<textarea onchange="app.saveField('${f.id}',this.value)">${val}</textarea>`;
+        } else if (f.type === 'select') {
+          html += `<select onchange="app.saveField('${f.id}',this.value)">
+            <option value="">— Select —</option>
+            ${f.options.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`).join('')}
+          </select>`;
+        }
+        html += `</div>`;
+      });
+      html += `<div class="builder-nav">
+        ${this.builderStep > 0 ? `<button class="btn-secondary" onclick="app.prevBuilderStep()">← Previous</button>` : '<div></div>'}
+        ${this.builderStep < BUILDER_STEPS.length - 1 ?
+          `<button class="btn-primary" onclick="app.nextBuilderStep()">Next Step →</button>` :
+          `<button class="btn-primary" onclick="app.showCharterPreview()">Preview Charter →</button>`}
+      </div>`;
+    }
+    return html;
+  }
+
+  saveField(id, val) {
+    this.builderData[id] = val;
+    localStorage.setItem('fct_builder', JSON.stringify(this.builderData));
+  }
+
+  isBuilderStepDone(idx) {
+    return BUILDER_STEPS[idx].fields.every(f => this.builderData[f.id]);
+  }
+
+  goBuilderStep(idx) {
+    this.builderStep = idx;
+    this.navigateModule(6);
+  }
+
+  nextBuilderStep() {
+    if (this.builderStep < BUILDER_STEPS.length - 1) {
+      this.builderStep++;
+      this.navigateModule(6);
+    }
+  }
+
+  prevBuilderStep() {
+    if (this.builderStep > 0) {
+      this.builderStep--;
+      this.navigateModule(6);
+    }
+  }
+
+  showCharterPreview() {
+    const d = this.builderData;
+    const area = document.getElementById('content-area');
+    area.innerHTML = `
+      <div style="margin-bottom:24px;">
+        <button class="btn-secondary" onclick="app.navigateModule(6)">← Back to Builder</button>
+        <button class="btn-primary" onclick="window.print()" style="margin-left:12px;">Print Charter</button>
+      </div>
+      <div class="charter-preview">
+        <h1>${d.familyName || '___'} Family Charter</h1>
+        <p style="text-align:center;font-style:italic;color:#666;">A governance framework for ${d.businessName || '___'} | Established ${d.foundedYear || '____'}</p>
+
+        <h2>Article I: Vision & Values</h2>
+        <p><strong>Our Vision:</strong> ${d.vision || '[To be defined]'}</p>
+        <p><strong>Our Core Values:</strong> ${d.values || '[To be defined]'}</p>
+
+        <h2>Article II: Family Governance</h2>
+        <p>The Family Assembly shall convene <strong>${d.assemblyFrequency || '___'}</strong>. The Family Council shall comprise <strong>${d.councilSize || '___'}</strong>, each serving a term of <strong>${d.councilTenure || '___'}</strong>. Council members shall be selected through: <strong>${d.councilSelection || '___'}</strong>.</p>
+        <p>Family Office structure: <strong>${d.familyOffice || '___'}</strong>.</p>
+
+        <h2>Article III: Business Governance</h2>
+        <p>The Board of Directors shall have <strong>${d.boardSize || '___'}</strong> with <strong>${d.independentDirs || '___'}</strong> being independent directors. The CEO shall be selected through: <strong>${d.ceoSelection || '___'}</strong>. Board meetings shall occur <strong>${d.boardMeetings || '___'}</strong>.</p>
+        <p><strong>Decision Rights:</strong> ${d.decisionRights || '[To be defined]'}</p>
+
+        <h2>Article IV: Ownership Policies</h2>
+        <p>Share transfer policy: <strong>${d.shareTransfer || '___'}</strong>. Dividend policy: <strong>${d.dividendPolicy || '___'}</strong>. Share pledge policy: <strong>${d.pledgePolicy || '___'}</strong>.</p>
+        <p>Exit valuation: <strong>${d.valuationMethod || '___'}</strong>. Exit notice period: <strong>${d.exitNotice || '___'}</strong>.</p>
+
+        <h2>Article V: Family Employment & Succession</h2>
+        <p>Minimum education: <strong>${d.minEducation || '___'}</strong>. External experience: <strong>${d.externalExp || '___'}</strong>. Compensation basis: <strong>${d.compensation || '___'}</strong>. Performance reviews: <strong>${d.performanceReview || '___'}</strong>.</p>
+        <p>Succession planning horizon: <strong>${d.successionTimeline || '___'}</strong>.</p>
+
+        <h2>Article VI: Conflict Resolution & Amendment</h2>
+        <p>Primary mediation: <strong>${d.mediationType || '___'}</strong>. Binding arbitration: <strong>${d.arbitration || '___'}</strong>.</p>
+        <p>Charter amendments require: <strong>${d.amendmentThreshold || '___'}</strong>. Full review cycle: <strong>${d.reviewCycle || '___'}</strong>.</p>
+
+        ${d.additionalNotes ? `<h2>Article VII: Additional Provisions</h2><p>${d.additionalNotes}</p>` : ''}
+
+        <div style="margin-top:48px;padding-top:24px;border-top:2px solid #c9a84c;text-align:center;">
+          <p style="font-style:italic;color:#888;">This charter represents the shared commitment of the ${d.familyName || '___'} family to governance excellence, business stewardship, and family unity across generations.</p>
+          <p style="margin-top:32px;color:#888;">Signed on this day: ________________</p>
+          <div style="display:flex;justify-content:space-around;margin-top:32px;">
+            <div style="text-align:center;"><div style="border-top:1px solid #999;width:200px;margin:0 auto;"></div><p style="font-size:12px;color:#888;margin-top:4px;">Signature</p></div>
+            <div style="text-align:center;"><div style="border-top:1px solid #999;width:200px;margin:0 auto;"></div><p style="font-size:12px;color:#888;margin-top:4px;">Signature</p></div>
+          </div>
+        </div>
+      </div>`;
+
+    this.completeModule(6);
+    this.showAchievement('Charter Architect', 'Created a sample family charter');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // ─── VANSH: THE DYNASTY GAME ───
+  showGame() {
+    this.currentView = 'game';
+    this.currentModule = null;
+    this.renderNav();
+    this.gameState = {
+      scenario: 0,
+      metrics: {business: 60, harmony: 60, governance: 50, legacy: 50},
+      showingOutcome: false,
+      decisions: []
+    };
+    document.getElementById('breadcrumb').innerHTML = '<span onclick="app.showWelcome()" style="cursor:pointer">Home</span> / Vansh: The Dynasty Game';
+    document.getElementById('topbar-info').textContent = '';
+    document.getElementById('sidebar').classList.remove('open');
+    this.renderGame();
+  }
+
+  renderGame() {
+    const area = document.getElementById('content-area');
+    const gs = this.gameState;
+
+    if (!gs) { this.showWelcome(); return; }
+
+    if (gs.scenario >= GAME_SCENARIOS.length) {
+      this.renderGameFinal();
+      return;
+    }
+
+    const sc = GAME_SCENARIOS[gs.scenario];
+    const m = gs.metrics;
+
+    let html = `<div class="game-container">
+      <div class="game-header">
+        <div class="game-logo">Vansh</div>
+        <div class="game-tagline">The Dynasty Game — Mehra Group</div>
+      </div>
+      <div class="game-metrics">
+        <div class="game-metric metric-business">
+          <div class="game-metric-label">Business Health</div>
+          <div class="game-metric-bar"><div class="game-metric-fill" style="width:${m.business}%"></div></div>
+          <div class="game-metric-value">${m.business}</div>
+        </div>
+        <div class="game-metric metric-harmony">
+          <div class="game-metric-label">Family Harmony</div>
+          <div class="game-metric-bar"><div class="game-metric-fill" style="width:${m.harmony}%"></div></div>
+          <div class="game-metric-value">${m.harmony}</div>
+        </div>
+        <div class="game-metric metric-governance">
+          <div class="game-metric-label">Governance</div>
+          <div class="game-metric-bar"><div class="game-metric-fill" style="width:${m.governance}%"></div></div>
+          <div class="game-metric-value">${m.governance}</div>
+        </div>
+        <div class="game-metric metric-legacy">
+          <div class="game-metric-label">Legacy Score</div>
+          <div class="game-metric-bar"><div class="game-metric-fill" style="width:${m.legacy}%"></div></div>
+          <div class="game-metric-value">${m.legacy}</div>
+        </div>
+      </div>
+      <div class="game-generation">${sc.generation}</div>
+      <div class="game-scenario">
+        <div class="game-scenario-title">${sc.title}</div>
+        <div class="game-scenario-text">${sc.text}</div>`;
+
+    if (!gs.showingOutcome) {
+      html += `<div class="game-choices">
+        ${sc.choices.map((c, i) => `
+          <div class="game-choice" onclick="app.makeGameChoice(${i})">
+            <div class="game-choice-label">${c.label}</div>
+            <div class="game-choice-text">${c.text}</div>
+          </div>
+        `).join('')}
+      </div>`;
+    } else {
+      const choice = sc.choices[gs.lastChoice];
+      html += `<div class="game-outcome">
+        <div class="game-outcome-text">${choice.outcome}</div>
+        <div class="game-impact">
+          ${Object.entries(choice.effects).map(([k, v]) =>
+            `<span class="game-impact-tag ${v >= 0 ? 'impact-positive' : 'impact-negative'}">${k}: ${v >= 0 ? '+' : ''}${v}</span>`
+          ).join('')}
+        </div>
+        <button class="game-continue" onclick="app.nextGameScenario()">Continue →</button>
+      </div>`;
+    }
+
+    html += `</div>
+      <div style="text-align:center;margin-top:24px;">
+        <span style="font-size:12px;color:var(--text-muted);">Scenario ${gs.scenario + 1} of ${GAME_SCENARIOS.length}</span>
+      </div>
+      <div class="game-back" style="text-align:center;margin-top:16px;">
+        <button class="btn-secondary" onclick="app.showWelcome()">← Exit Game</button>
+      </div>
+    </div>`;
+
+    area.innerHTML = html;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  makeGameChoice(idx) {
+    const gs = this.gameState;
+    const sc = GAME_SCENARIOS[gs.scenario];
+    const choice = sc.choices[idx];
+
+    // Apply effects
+    Object.entries(choice.effects).forEach(([k, v]) => {
+      gs.metrics[k] = Math.max(0, Math.min(100, gs.metrics[k] + v));
+    });
+
+    gs.lastChoice = idx;
+    gs.showingOutcome = true;
+    gs.decisions.push(idx);
+    this.addXP(30, 'Game decision');
+
+    this.renderGame();
+  }
+
+  nextGameScenario() {
+    const gs = this.gameState;
+    gs.scenario++;
+    gs.showingOutcome = false;
+
+    // Check for game over conditions
+    const m = gs.metrics;
+    if (m.business <= 0 || m.harmony <= 0) {
+      this.renderGameOver();
+      return;
+    }
+
+    this.renderGame();
+  }
+
+  renderGameFinal() {
+    const gs = this.gameState;
+    const m = gs.metrics;
+    const total = Math.round((m.business + m.harmony + m.governance + m.legacy) / 4);
+
+    let grade, title, desc;
+    if (total >= 85) { grade = 'A+'; title = 'Visionary Steward'; desc = 'You navigated the Mehra Group through three generations with exceptional governance, family unity, and business acumen. The Mehra legacy will endure for generations.'; }
+    else if (total >= 70) { grade = 'A'; title = 'Capable Guardian'; desc = 'Strong decisions across most dimensions. The Mehra Group thrives, though some areas could have been handled better.'; }
+    else if (total >= 55) { grade = 'B'; title = 'Pragmatic Manager'; desc = 'You kept the family and business together through difficult times. Some governance gaps and family tensions remain, but the foundation is solid.'; }
+    else if (total >= 40) { grade = 'C'; title = 'Struggling Survivor'; desc = 'The Mehra Group survived but not without significant damage to either the business, family relationships, or governance structures.'; }
+    else { grade = 'D'; title = 'Cautionary Tale'; desc = 'The Mehra dynasty\'s story serves as a warning to other family businesses. Critical mistakes in governance and family management led to significant value destruction.'; }
+
+    this.showAchievement('Dynasty Player', `Completed Vansh with grade ${grade}`);
+    this.addXP(200, 'Completed Vansh game');
+
+    const area = document.getElementById('content-area');
+    area.innerHTML = `<div class="game-container">
+      <div class="game-header">
+        <div class="game-logo">Vansh</div>
+        <div class="game-tagline">Final Reckoning — Three Generations</div>
+      </div>
+      <div class="game-final">
+        <div class="game-final-grade">${grade}</div>
+        <div class="game-final-title">${title}</div>
+        <p class="game-final-desc">${desc}</p>
+      </div>
+      <div class="game-metrics" style="margin-bottom:32px;">
+        <div class="game-metric metric-business">
+          <div class="game-metric-label">Business Health</div>
+          <div class="game-metric-bar"><div class="game-metric-fill" style="width:${m.business}%"></div></div>
+          <div class="game-metric-value">${m.business}</div>
+        </div>
+        <div class="game-metric metric-harmony">
+          <div class="game-metric-label">Family Harmony</div>
+          <div class="game-metric-bar"><div class="game-metric-fill" style="width:${m.harmony}%"></div></div>
+          <div class="game-metric-value">${m.harmony}</div>
+        </div>
+        <div class="game-metric metric-governance">
+          <div class="game-metric-label">Governance</div>
+          <div class="game-metric-bar"><div class="game-metric-fill" style="width:${m.governance}%"></div></div>
+          <div class="game-metric-value">${m.governance}</div>
+        </div>
+        <div class="game-metric metric-legacy">
+          <div class="game-metric-label">Legacy Score</div>
+          <div class="game-metric-bar"><div class="game-metric-fill" style="width:${m.legacy}%"></div></div>
+          <div class="game-metric-value">${m.legacy}</div>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-primary" onclick="app.showGame()" style="margin-right:12px;">Play Again</button>
+        <button class="btn-secondary" onclick="app.showWelcome()">Back to Course</button>
+      </div>
+    </div>`;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  renderGameOver() {
+    const gs = this.gameState;
+    const m = gs.metrics;
+    const area = document.getElementById('content-area');
+    const reason = m.business <= 0 ? 'The business has collapsed. Without a viable enterprise, the family charter becomes meaningless.' :
+      'Family harmony has completely broken down. Legal battles and estrangement have torn the family apart.';
+
+    area.innerHTML = `<div class="game-container">
+      <div class="game-header">
+        <div class="game-logo">Vansh</div>
+        <div class="game-tagline">Game Over</div>
+      </div>
+      <div class="game-final">
+        <div class="game-final-grade" style="color:var(--danger);">F</div>
+        <div class="game-final-title">Dynasty Collapse</div>
+        <p class="game-final-desc">${reason}</p>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <button class="btn-primary" onclick="app.showGame()" style="margin-right:12px;">Try Again</button>
+        <button class="btn-secondary" onclick="app.showWelcome()">Back to Course</button>
+      </div>
+    </div>`;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+}
+
+const app = new FamilyCharterApp();
+
+
+</script>
+</body>
+</html>
